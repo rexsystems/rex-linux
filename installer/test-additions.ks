@@ -9,6 +9,8 @@ autopart --type=btrfs
 rootpw --lock
 user --name=rex --password=rex --plaintext --groups=wheel
 poweroff
+# A text-mode install would otherwise boot to a text login.
+xconfig --startxonboot
 
 %pre --log=/tmp/rex-test-pre.log
 #!/bin/bash
@@ -31,6 +33,8 @@ cp /etc/containers/registries.conf.d/99-rex-test.conf /etc/containers/registries
 location = "10.0.2.2:5000"
 insecure = true
 CONF
+
+systemctl set-default graphical.target
 
 # Log in automatically so CI can take a picture of the desktop.
 mkdir -p /etc/plasmalogin.conf.d /etc/gdm
@@ -58,6 +62,11 @@ for i in $(seq 1 45); do
     sleep 60
 done
 sleep 20
+# Give the first-boot app setup up to 20 minutes to finish.
+for i in $(seq 1 40); do
+    [ -e /var/lib/rex/default-flatpaks-installed ] && break
+    sleep 30
+done
 echo "REX-TEST: os $(. /etc/os-release; echo "$PRETTY_NAME | $VARIANT | $VERSION")"
 echo "REX-TEST: kernel $(uname -r)"
 echo "REX-TEST: booted $(bootc status --format json 2>/dev/null | jq -r '.status.booted.image.image.image')"

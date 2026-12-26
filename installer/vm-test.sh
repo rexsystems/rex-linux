@@ -53,7 +53,7 @@ rm -f qmp.sock
 qpid=$!
 start=$SECONDS
 result=fail
-while (( SECONDS - start < 3000 )); do
+while (( SECONDS - start < 4200 )); do
     sleep 15
     if grep -q "REX-TEST: end" boot-serial.log 2>/dev/null; then result=pass; break; fi
     kill -0 "$qpid" 2>/dev/null || break
@@ -70,4 +70,6 @@ rm -f disk.qcow2 vars.fd
 grep -q "REX-TEST: os Rex Linux" report.txt
 grep -q "REX-TEST: desktop .* running" report.txt
 grep -q "REX-TEST: apps tarn-.* azalea-" report.txt
+grep -q "REX-TEST: flatpaks .*org.mozilla.firefox" report.txt
+if grep -q "REX-TEST: failed .*[a-z]" report.txt; then echo "Some services failed"; grep "REX-TEST: failed" report.txt; exit 1; fi
 echo "VM test passed"

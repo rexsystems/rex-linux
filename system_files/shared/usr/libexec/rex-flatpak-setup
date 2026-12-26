@@ -1,0 +1,26 @@
+#!/usr/bin/bash
+# Installs Rex Linux's default apps from Flathub the first time the system
+# has internet, then never again (removing an app later keeps it removed).
+set -uo pipefail
+marker=/var/lib/rex/default-flatpaks-installed
+[[ -e "$marker" ]] && exit 0
+
+desktop=$(jq -r '."base-image-name"' /usr/share/ublue-os/image-info.json 2>/dev/null)
+list=/usr/share/rex/flatpaks/${desktop}.list
+[[ -r "$list" ]] || list=/usr/share/rex/flatpaks/kde.list
+
+flatpak remote-add --if-not-exists --system flathub /etc/flatpak/remotes.d/flathub.flatpakrepo || true
+flatpak remote-modify --system --enable flathub || true
+
+mapfile -t apps < <(grep -v '^\s*#' "$list" | grep -v '^\s*$')
+missing=()
+for app in "${apps[@]}"; do
+    flatpak info --system "$app" >/dev/null 2>&1 || missing+=("$app")
+done
+if (( ${#missing[@]} )); then
+    echo "Installing ${#missing[@]} default apps: ${missing[*]}"
+    flatpak install --system --noninteractive --assumeyes flathub "${missing[@]}" || exit 1
+fi
+mkdir -p "$(dirname "$marker")"
+date -u +%FT%TZ > "$marker"
+echo "Default apps are installed."

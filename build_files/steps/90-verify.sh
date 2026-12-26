@@ -9,7 +9,9 @@ test -s /usr/share/icons/hicolor/scalable/apps/rex-linux-logo.svg
 test -s /usr/share/plymouth/themes/spinner/watermark.png
 cmp /ctx/system_files/shared/usr/share/plymouth/themes/spinner/watermark.png /usr/share/plymouth/themes/spinner/watermark.png
 test "$(systemctl is-enabled NetworkManager-wait-online.service || true)" = disabled
-sysctl_file=/usr/lib/sysctl.d/90-rex.conf; test -s "$sysctl_file"
+test "$(systemctl is-enabled rex-flatpak-setup.service)" = enabled
+test -s "/usr/share/rex/flatpaks/${DESKTOP}.list"
+sysctl_file=/etc/sysctl.d/90-rex.conf; test -s "$sysctl_file"
 
 kver=$(basename /usr/lib/modules/*)
 if [[ "$GPU" == nvidia ]]; then

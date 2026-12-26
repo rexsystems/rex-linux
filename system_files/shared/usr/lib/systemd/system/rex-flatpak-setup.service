@@ -1,0 +1,17 @@
+[Unit]
+Description=Install Rex Linux's default apps from Flathub
+Wants=network-online.target
+After=network-online.target bazzite-flatpak-manager.service
+ConditionPathExists=!/var/lib/rex/default-flatpaks-installed
+# Keep retrying while offline; it stops for good once the apps are in.
+StartLimitIntervalSec=0
+
+[Service]
+# Not a oneshot, so the login screen and boot never wait for downloads.
+Type=simple
+ExecStart=/usr/libexec/rex-flatpak-setup
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=multi-user.target
