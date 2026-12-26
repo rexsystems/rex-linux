@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="72 80 372 352">
+<title>Rex Linux</title>
+<g fill="#FE5218"><polygon points="88,96 164,96 164,416 88,416 134,256"/>
+<path d="M164,96 H276 A96,96 0 0 1 276,288 H164 V218 H272 A26,26 0 0 0 272,166 H164 Z"/>
+<polygon points="222,288 306,288 386,416 302,416"/></g><rect x="356" y="380" width="72" height="36" fill="#f6eddb"/>
+</svg>
