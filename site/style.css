@@ -44,7 +44,7 @@ h2{font:750 clamp(36px,4.2vw,64px)/1 Bric;letter-spacing:-.045em;max-width:16em}
 .row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);gap:28px;padding:22px 0;border-bottom:1px solid var(--line)}
 .row h3{font:650 22px/1.2 Bric;letter-spacing:-.02em}
 .row p{color:#ddd4c4}
-.row p+p{margin-top:8px}
+.row p+p{grid-column:2;margin-top:-18px}
 .note{color:var(--muted);font-size:15px;margin-top:22px;max-width:46em}
 
 /* screenshots */
@@ -79,9 +79,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
  .hero .wrap,.split{grid-template-columns:1fr;gap:36px}
  .hero .wrap{padding-top:48px}
  .row{grid-template-columns:1fr;gap:6px}
+ .row p+p{grid-column:1;margin-top:0}
  .shots{grid-template-columns:1fr}
  .top nav{gap:16px}
  .top nav .hide-sm{display:none}
  section{padding:64px 0}
  table .hide-sm{display:none}
 }
+.split>div:first-child{align-self:start;position:sticky;top:32px}
+@media(max-width:900px){.split>div:first-child{position:static}}

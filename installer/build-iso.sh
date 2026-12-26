@@ -18,7 +18,7 @@ cache=${ISO_CACHE:-/var/tmp/rex-iso-cache}
 volid="Rex-Linux-${FEDORA}-x86_64"
 mirror="https://dl.fedoraproject.org/pub/fedora/linux/releases/${FEDORA}/Everything/x86_64/iso"
 
-dnf -y -q install lorax xorriso mtools cpio gzip gnupg2 librsvg2-tools fedora-gpg-keys python3 >/dev/null
+dnf -y -q install lorax xorriso cpio gzip gnupg2 librsvg2-tools fedora-gpg-keys python3 >/dev/null
 
 mkdir -p "$cache"
 listing=$(curl -fsSL --retry 5 "$mirror/")
@@ -59,29 +59,36 @@ for img in sidebar-bg topbar-bg; do
 done
 (cd "$prod" && find . | cpio -o -H newc --quiet | gzip -9) > "$work/updates.img"
 
-# Embed the kickstart and the branding.
-args=(--ks "$ks" --updates "$work/updates.img" -V "$volid")
-[[ -n "$extra_args" ]] && args+=(-c "$extra_args")
-mkksiso "${args[@]}" "$cache/$iso_name" "$work/stage1.iso"
-
-# Rebrand the boot menus: the BIOS and UEFI grub.cfg on the ISO, and the copy
-# inside the EFI boot image that UEFI firmware actually starts from.
+# Rebrand the boot menus first. mkksiso then rebuilds the EFI boot image from
+# these files and adds the kickstart, volume label and kernel options to every
+# entry.
 cd "$work"
-xorriso -osirrox on -indev stage1.iso \
+xorriso -osirrox on -indev "$cache/$iso_name" \
     -extract /boot/grub2/grub.cfg bios.cfg \
-    -extract /EFI/BOOT/grub.cfg efi.cfg \
-    -extract /images/efiboot.img efiboot.img 2>/dev/null
-chmod u+w bios.cfg efi.cfg efiboot.img
+    -extract /EFI/BOOT/grub.cfg efi.cfg 2>/dev/null
+chmod u+w bios.cfg efi.cfg
 python3 "$here/grub_menu.py" bios.cfg "$timeout"
 python3 "$here/grub_menu.py" efi.cfg "$timeout"
-mcopy -o -i efiboot.img efi.cfg ::/EFI/BOOT/grub.cfg
-grep -q "Install Rex Linux (KDE Plasma)" efi.cfg
-grep -q "inst.ks=" efi.cfg
-xorriso -indev stage1.iso -outdev "$out" -boot_image any replay \
+xorriso -indev "$cache/$iso_name" -outdev stage0.iso -boot_image any replay \
     -map bios.cfg /boot/grub2/grub.cfg \
-    -map efi.cfg /EFI/BOOT/grub.cfg \
-    -map efiboot.img /images/efiboot.img 2>&1 | tail -3
-implantisomd5 --force "$out" >/dev/null
+    -map efi.cfg /EFI/BOOT/grub.cfg 2>&1 | tail -2
+
+args=(--ks "$ks" --updates "$work/updates.img" -V "$volid")
+[[ -n "$extra_args" ]] && args+=(-c "$extra_args")
+rm -f "$out"
+mkksiso "${args[@]}" stage0.iso "$out"
+
+# Check the result: both menus renamed, kickstart wired in, and the EFI boot
+# image carries the same menu.
+xorriso -osirrox on -indev "$out" -extract /EFI/BOOT/grub.cfg check-efi.cfg \
+    -extract /boot/grub2/grub.cfg check-bios.cfg 2>/dev/null
+for cfg in check-efi.cfg check-bios.cfg; do
+    grep -q "Install Rex Linux (KDE Plasma)" "$cfg"
+    grep -q "Install Rex Linux (GNOME)" "$cfg"
+    grep -q "inst.ks=" "$cfg"
+    if grep -q "rd.live.check" "$cfg"; then echo "media check entry still in $cfg" >&2; exit 1; fi
+done
+cat check-efi.cfg
 
 echo "Built $out from $iso_name"
 ls -la "$out"

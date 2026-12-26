@@ -1,0 +1,177 @@
+name: Installer ISO and VM test
+
+on:
+  workflow_run:
+    workflows: ["Build Rex Linux"]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - 'installer/**'
+      - '.github/workflows/iso.yml'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish the ISO as a GitHub release if every test passes"
+        type: boolean
+        default: true
+
+concurrency:
+  group: iso-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FEDORA: "45"
+  ISO_NAME: rex-linux-45-x86_64.iso
+
+jobs:
+  iso:
+    name: Build the installer ISO
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+
+      - name: Build ISO
+        run: |
+          set -euxo pipefail
+          mkdir -p out
+          docker run --rm --privileged -e FEDORA -v "$PWD:/w" -w /w registry.fedoraproject.org/fedora:${FEDORA} \
+            installer/build-iso.sh "/w/out/${ISO_NAME}" /w/installer/rex-linux.ks "" 10
+          sudo chown -R "$(id -u):$(id -g)" out
+          (cd out && sha256sum "${ISO_NAME}" > SHA256SUMS)
+          cat out/SHA256SUMS
+          ls -la out
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -q && sudo apt-get install -y -q qemu-system-x86 qemu-utils ovmf imagemagick
+
+      - name: Picture of the installer
+        run: |
+          set -euxo pipefail
+          mkdir -p shots && cd shots
+          cp /usr/share/OVMF/OVMF_VARS_4M.fd vars.fd
+          qemu-img create -f qcow2 disk.qcow2 64G
+          qemu-system-x86_64 -machine q35,accel=kvm -cpu host -smp 4 -m 6144 \
+            -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd \
+            -drive if=pflash,format=raw,file=vars.fd \
+            -drive file=disk.qcow2,if=virtio,format=qcow2 \
+            -cdrom "../out/${ISO_NAME}" -boot order=d -nic user,model=virtio-net-pci \
+            -device virtio-vga -display none -qmp unix:$PWD/qmp.sock,server,nowait &
+          for t in 8 60 120 180 240; do
+            sleep $(( t - ${last:-0} )); last=$t
+            python3 ../installer/qmp.py "$PWD/qmp.sock" screendump "$PWD/installer-${t}s.ppm" && convert "installer-${t}s.ppm" "installer-${t}s.png" && rm "installer-${t}s.ppm"
+          done
+          python3 ../installer/qmp.py "$PWD/qmp.sock" quit || true
+          rm -f disk.qcow2 vars.fd qmp.sock
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-iso
+          path: out/
+          retention-days: 5
+          compression-level: 0
+
+      - name: Share the installer pictures
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          cp out/SHA256SUMS shots/
+          .github/scripts/share-results.sh installer shots
+
+  vm-test:
+    name: Install and boot ${{ matrix.image }}
+    needs: iso
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      packages: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { image: rex-linux, desktop: kde, gpu: amd }
+          - { image: rex-linux-gnome, desktop: gnome, gpu: amd }
+          - { image: rex-linux-nvidia, desktop: kde, gpu: nvidia }
+          - { image: rex-linux-gnome-nvidia, desktop: gnome, gpu: nvidia }
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+
+      - name: Free disk space
+        uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
+
+      - name: Enable KVM and install QEMU
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -q && sudo apt-get install -y -q qemu-system-x86 qemu-utils ovmf imagemagick
+          ls -la /dev/kvm
+
+      - name: Serve the image from a local registry
+        run: |
+          set -euxo pipefail
+          docker run -d --restart=always -p 5000:5000 --name registry registry:2
+          skopeo copy --retry-times 3 --src-creds "${{ github.actor }}:${{ github.token }}" --dest-tls-verify=false \
+            "docker://ghcr.io/rexsystems/${{ matrix.image }}:latest" "docker://localhost:5000/${{ matrix.image }}:latest"
+
+      - name: Build the test ISO
+        run: |
+          set -euxo pipefail
+          mkdir -p out
+          cat installer/rex-linux.ks installer/test-additions.ks > out/test.ks
+          docker run --rm --privileged -e FEDORA -v "$PWD:/w" -w /w registry.fedoraproject.org/fedora:${FEDORA} \
+            installer/build-iso.sh /w/out/test.iso /w/out/test.ks \
+            "inst.text console=ttyS0,115200 rex.registry=10.0.2.2:5000 rex.desktop=${{ matrix.desktop }} rex.gpu=${{ matrix.gpu }} rex.nomok" 1
+          sudo chown -R "$(id -u):$(id -g)" out
+
+      - name: Install, boot and check
+        run: installer/vm-test.sh out/test.iso "results/${{ matrix.image }}"
+
+      - name: Share results
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/share-results.sh "vm-${{ matrix.image }}" "results/${{ matrix.image }}" 
+
+  publish:
+    name: Publish the ISO
+    needs: [iso, vm-test]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: installer-iso
+          path: out
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euxo pipefail
+          tag="iso-${FEDORA}.$(date -u +%Y%m%d)"
+          sha=$(cut -d' ' -f1 out/SHA256SUMS)
+          cat > notes.md <<NOTES
+          The Rex Linux ${FEDORA} installer. It downloads Rex Linux while it installs, so keep the computer online.
+
+          It picks the edition for you: NVIDIA cards from the GTX 16 and RTX 20 series onward get the NVIDIA edition, everything else gets the AMD and Intel one. Pick KDE Plasma or GNOME in the boot menu.
+
+          SHA-256: \`${sha}\`
+
+          Install guide: https://linux.rexsystems.me/install
+          NOTES
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" out/* --clobber
+          else
+            gh release create "$tag" out/* --title "Rex Linux ${FEDORA} installer ($(date -u +%Y-%m-%d))" --notes-file notes.md --latest
+          fi
