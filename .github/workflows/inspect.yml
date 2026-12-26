@@ -1,4 +1,4 @@
-name: Inspect base images
+name: Inspect images
 on:
   workflow_dispatch:
   push:
@@ -10,38 +10,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        base: [bazzite, bazzite-gnome-nvidia-open]
+        image: [ghcr.io/rexsystems/rex-linux:latest, ghcr.io/ublue-os/bazzite:stable]
     steps:
       - name: Maximize build space
         uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
       - name: Inspect
         run: |
-          set -x
-          df -h /
-          sudo podman pull -q ghcr.io/ublue-os/${{ matrix.base }}:stable
-          sudo podman run --rm ghcr.io/ublue-os/${{ matrix.base }}:stable bash -c '
+          sudo podman pull -q ${{ matrix.image }}
+          sudo podman run --rm ${{ matrix.image }} bash -c '
             set -x
-            cat /usr/lib/os-release; cat /usr/share/ublue-os/image-info.json
-            ls /usr/lib/modules; rpm -q kernel kernel-core plasma-desktop gnome-shell sddm plasmalogin gdm fastfetch librsvg2-tools libjxl-utils ImageMagick 2>&1
-            command -v rsvg-convert cjxl magick convert gum dracut ujust uupd jq
-            ls -la /usr/share/backgrounds /usr/share/wallpapers | head -60
-            grep -rIl "default.jxl\|backgrounds/default" /usr/share/plasma /etc/xdg /usr/share/kde-settings /usr/share/glib-2.0/schemas /usr/lib/plasmalogin /etc/sddm* /usr/share/sddm 2>/dev/null | head -20
-            ls /usr/share/plasma/look-and-feel /usr/share/sddm/themes /usr/share/color-schemes 2>/dev/null
-            cat /etc/xdg/kdeglobals 2>/dev/null | head -40
-            find / -xdev -name "*.conf" -path "*fastfetch*" 2>/dev/null | head; find / -xdev -name "*.jsonc" -path "*fastfetch*" 2>/dev/null | head
-            find /usr/share/ublue-os -maxdepth 2 | head -60
-            cat /usr/lib/plasmalogin/defaults.conf 2>/dev/null; ls /usr/lib/plasmalogin /etc/plasmalogin* 2>/dev/null
-            ls /usr/share/plymouth/themes; cat /etc/plymouth/plymouthd.conf 2>/dev/null; cat /usr/share/plymouth/plymouthd.defaults
-            ls -la /usr/share/pixmaps | head -40
-            ls /usr/share/icons/hicolor/scalable/places /usr/share/icons/hicolor/scalable/apps | grep -i "logo\|start-here\|bazzite" 
-            cat /etc/containers/policy.json; ls /etc/containers/registries.d /etc/pki/containers /etc/pki/akmods/certs 2>&1
-            ls /usr/share/ublue-os/just; ls /usr/bin | grep -i "bazzite\|ujust\|rex" 
-            systemctl is-enabled NetworkManager-wait-online.service sddm.service plasmalogin.service gdm.service uupd.timer tuned.service power-profiles-daemon.service scx_loader.service 2>&1
-            cat /etc/systemd/zram-generator.conf; cat /etc/systemd/journald.conf.d/* 2>/dev/null
-            ls /usr/share/anaconda 2>&1 | head
-            cat /usr/lib/bootc/install/* 2>/dev/null; ls /usr/lib/bootc/kargs.d; cat /usr/lib/bootc/kargs.d/*
-            ls -la /opt /usr/local
-            flatpak remotes --system 2>&1; ls /etc/flatpak/remotes.d
-            ls /usr/share/gnome-shell/extensions 2>/dev/null; ls /usr/share/glib-2.0/schemas | grep -i zz
-            mokutil --version 2>&1; ls /usr/share/ublue-os/*.der /etc/pki/akmods/certs 2>&1
+            systemctl get-default
+            ls -la /etc/systemd/system/display-manager.service /usr/lib/systemd/system/display-manager.service 2>&1
+            systemctl is-enabled plasmalogin.service getty@tty1.service 2>&1
+            systemctl cat plasmalogin.service 2>&1 | grep -E "After|Wants|Requires|Conflicts|ExecStart|Condition"
+            systemctl cat plymouth-quit-wait.service 2>&1 | grep -E "After|Exec"
+            ls /etc/systemd/system/multi-user.target.wants /etc/systemd/system/graphical.target.wants 2>&1
+            cat /etc/plasmalogin.conf; ls /etc/plasmalogin.conf.d /usr/lib/plasmalogin/plasmalogin.conf.d
+            cat /usr/lib/plasmalogin/plasmalogin.conf.d/* 2>&1
+            ls -la /usr/lib/modules/*/initramfs.img
+            cat /usr/lib/bootc/kargs.d/*
           '
