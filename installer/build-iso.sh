@@ -18,7 +18,7 @@ cache=${ISO_CACHE:-/var/tmp/rex-iso-cache}
 volid="Rex-Linux-${FEDORA}-x86_64"
 mirror="https://dl.fedoraproject.org/pub/fedora/linux/releases/${FEDORA}/Everything/x86_64/iso"
 
-dnf -y -q install lorax xorriso cpio gzip gnupg2 librsvg2-tools fedora-gpg-keys python3 >/dev/null
+dnf -y -q install lorax xorriso cpio gzip gnupg2 librsvg2-tools python3 >/dev/null 2>&1
 
 mkdir -p "$cache"
 listing=$(curl -fsSL --retry 5 "$mirror/")
@@ -29,13 +29,15 @@ sum_name=$(grep -oE "Fedora-Everything-${FEDORA}-[0-9.]+-x86_64-CHECKSUM" <<<"$l
 curl -fsSL --retry 5 -o "$cache/$sum_name" "$mirror/$sum_name"
 
 # Check Fedora's signature on the checksum file, then the ISO's checksum.
+# Fedora's documented check: their keyring from fedoraproject.org, then gpgv.
 keyring=$(mktemp)
-keyfile=""
-for k in "/etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-${FEDORA}-primary" "/etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-${FEDORA}-x86_64"; do
-    [[ -f "$k" ]] && { keyfile=$k; break; }
-done
-[[ -n "$keyfile" ]] || { ls /etc/pki/rpm-gpg/ >&2; echo "No Fedora $FEDORA signing key found" >&2; exit 1; }
-gpg --dearmor < "$keyfile" > "$keyring"
+curl -fsSL --retry 5 https://fedoraproject.org/fedora.gpg -o "$keyring.asc"
+if head -c 64 "$keyring.asc" | grep -q "BEGIN PGP"; then
+    gpg --dearmor < "$keyring.asc" > "$keyring"
+else
+    cp "$keyring.asc" "$keyring"
+fi
+rm -f "$keyring.asc"
 gpgv --keyring "$keyring" "$cache/$sum_name"
 (cd "$cache" && grep -F "($iso_name)" "$sum_name" | sha256sum -c -)
 
