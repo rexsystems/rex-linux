@@ -71,5 +71,6 @@ grep -q "REX-TEST: os Rex Linux" report.txt
 grep -q "REX-TEST: desktop .* running" report.txt
 grep -q "REX-TEST: apps tarn-.* azalea-" report.txt
 grep -q "REX-TEST: flatpaks .*org.mozilla.firefox" report.txt
-if grep -q "REX-TEST: failed .*[a-z]" report.txt; then echo "Some services failed"; grep "REX-TEST: failed" report.txt; exit 1; fi
+# nvidia-cdi-refresh needs a real NVIDIA card, which the VM does not have.
+if grep "REX-TEST: failed" report.txt | sed -E "s/nvidia-cdi-refresh\.(path|service)//g" | grep -q "failed .*[a-z]"; then echo "Some services failed"; grep "REX-TEST: failed" report.txt; exit 1; fi
 echo "VM test passed"
