@@ -8,6 +8,8 @@ on:
       - 'site/**'
       - '.github/workflows/site.yml'
       - '.github/workflows/inspect.yml'
+      - 'installer/**'
+      - '.github/workflows/iso.yml'
   pull_request:
     branches: [main]
   schedule:

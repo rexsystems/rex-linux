@@ -13,4 +13,5 @@ DRACUT_NO_XATTR=1 /usr/bin/dracut --no-hostonly --kver "$kver" --reproducible --
 cp "$tmp" "$os_release"
 rm -f "$tmp"
 chmod 0600 "$initramfs"
-lsinitrd "$initramfs" | grep -q 'plymouth/themes/spinner/watermark.png'
+lsinitrd "$initramfs" > /tmp/initramfs-files.txt
+grep -F 'plymouth/themes/spinner/watermark.png' /tmp/initramfs-files.txt

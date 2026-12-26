@@ -56,6 +56,10 @@ if [ ! -d /sys/firmware/efi ]; then
     echo "Not booted with UEFI; nothing to enroll."
     exit 0
 fi
+if grep -qw rex.nomok /proc/cmdline; then
+    echo "rex.nomok given; not enrolling."
+    exit 0
+fi
 key=/etc/pki/akmods/certs/akmods-ublue.der
 [ -f "$key" ] || exit 0
 if mokutil --test-key "$key" 2>&1 | grep -q 'is already enrolled'; then
