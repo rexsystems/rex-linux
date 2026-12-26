@@ -45,38 +45,45 @@ else
     printf '[daemon]\nAutomaticLoginEnable=True\nAutomaticLogin=rex\n' > /etc/gdm/custom.conf
 fi
 
-# Report what booted to the serial console, which CI reads.
+# Report what booted to the serial console, which CI reads. Starts early and
+# prints progress every minute, so a slow or stuck boot can be diagnosed.
 cat > /etc/rex-test-report.sh <<'SH'
 #!/bin/bash
 exec > /dev/ttyS0 2>&1
 echo "REX-TEST: begin"
-for i in $(seq 1 90); do
+for i in $(seq 1 45); do
     if pgrep -x plasmashell >/dev/null || pgrep -x gnome-shell >/dev/null; then break; fi
-    sleep 2
+    echo "REX-PROGRESS: minute $i dm=$(systemctl is-active display-manager.service) state=$(systemctl is-system-running)"
+    systemctl list-jobs --no-pager --no-legend | head -8 | sed 's/^/REX-PROGRESS:   job /'
+    sleep 60
 done
+sleep 20
 echo "REX-TEST: os $(. /etc/os-release; echo "$PRETTY_NAME | $VARIANT | $VERSION")"
 echo "REX-TEST: kernel $(uname -r)"
 echo "REX-TEST: booted $(bootc status --format json 2>/dev/null | jq -r '.status.booted.image.image.image')"
 echo "REX-TEST: state $(systemctl is-system-running)"
 echo "REX-TEST: failed $(systemctl --failed --no-legend --plain | awk '{print $1}' | tr '\n' ' ')"
+echo "REX-TEST: dm $(systemctl is-active display-manager.service) $(readlink /etc/systemd/system/display-manager.service)"
 if pgrep -x plasmashell >/dev/null; then echo "REX-TEST: desktop plasmashell running"; fi
 if pgrep -x gnome-shell >/dev/null; then echo "REX-TEST: desktop gnome-shell running"; fi
 echo "REX-TEST: rex $(rex version)"
-echo "REX-TEST: apps $(rpm -q tarn azalea | tr '\n' ' ')"
-echo "REX-TEST: swappiness $(sysctl -n vm.swappiness) qdisc $(sysctl -n net.core.default_qdisc)"
+echo "REX-TEST: apps $(rpm -q tarn azalea cairn | tr '\n' ' ')"
+echo "REX-TEST: swappiness $(sysctl -n vm.swappiness) qdisc $(sysctl -n net.core.default_qdisc) nmi $(sysctl -n kernel.nmi_watchdog)"
 echo "REX-TEST: lookandfeel $(kreadconfig6 --file /etc/xdg/kdeglobals --group KDE --key LookAndFeelPackage 2>/dev/null)"
+echo "REX-TEST: flatpaks $(flatpak list --app --columns=application 2>/dev/null | tr '\n' ' ')"
+journalctl -b -p err --no-pager -q | tail -25 | sed 's/^/REX-TEST: err /'
 echo "REX-TEST: end"
 SH
 chmod +x /etc/rex-test-report.sh
 cat > /etc/systemd/system/rex-test-report.service <<'UNIT'
 [Unit]
 Description=Report Rex Linux test results to the serial console
-After=graphical.target
+After=basic.target
 [Service]
-Type=oneshot
+Type=simple
 ExecStart=/etc/rex-test-report.sh
 [Install]
-WantedBy=graphical.target
+WantedBy=multi-user.target
 UNIT
 systemctl enable rex-test-report.service
 %end

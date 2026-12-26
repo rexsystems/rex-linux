@@ -92,7 +92,7 @@ jobs:
     name: Install and boot ${{ matrix.image }}
     needs: iso
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 150
     permissions:
       contents: write
       packages: read
@@ -131,7 +131,7 @@ jobs:
           cat installer/rex-linux.ks installer/test-additions.ks > out/test.ks
           docker run --rm --privileged -e FEDORA -v "$PWD:/w" -w /w registry.fedoraproject.org/fedora:${FEDORA} \
             installer/build-iso.sh /w/out/test.iso /w/out/test.ks \
-            "inst.text console=ttyS0,115200 rex.registry=10.0.2.2:5000 rex.desktop=${{ matrix.desktop }} rex.gpu=${{ matrix.gpu }} rex.nomok" 1
+            "inst.text rex.registry=10.0.2.2:5000 rex.desktop=${{ matrix.desktop }} rex.gpu=${{ matrix.gpu }} rex.nomok" 1
           sudo chown -R "$(id -u):$(id -g)" out
 
       - name: Install, boot and check

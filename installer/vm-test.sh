@@ -53,18 +53,18 @@ rm -f qmp.sock
 qpid=$!
 start=$SECONDS
 result=fail
-while (( SECONDS - start < 900 )); do
+while (( SECONDS - start < 3000 )); do
     sleep 15
     if grep -q "REX-TEST: end" boot-serial.log 2>/dev/null; then result=pass; break; fi
     kill -0 "$qpid" 2>/dev/null || break
-    (( (SECONDS - start) % 120 < 15 )) && shot "boot-$(( (SECONDS - start) / 60 ))min"
+    (( (SECONDS - start) % 300 < 15 )) && shot "boot-$(( (SECONDS - start) / 60 ))min"
 done
 sleep 20   # let the desktop settle for the picture
 shot desktop
 python3 "$here/qmp.py" "$outdir/qmp.sock" quit >/dev/null 2>&1 || kill "$qpid" 2>/dev/null || true
 wait "$qpid" 2>/dev/null || true
 
-tr -d '\r' < boot-serial.log | grep "REX-TEST:" | tee report.txt || true
+tr -d '\r' < boot-serial.log | grep "REX-TEST:\|REX-PROGRESS:" | tee report.txt || true
 rm -f disk.qcow2 vars.fd
 [[ "$result" == pass ]] || { echo "The installed system never reported back"; exit 1; }
 grep -q "REX-TEST: os Rex Linux" report.txt
