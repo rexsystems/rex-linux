@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: [ghcr.io/rexsystems/rex-linux:latest, ghcr.io/ublue-os/bazzite:stable]
+        image: [ghcr.io/rexsystems/rex-linux:latest, ghcr.io/rexsystems/rex-linux-gnome:latest]
     steps:
       - name: Maximize build space
         uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
@@ -19,14 +19,15 @@ jobs:
           sudo podman pull -q ${{ matrix.image }}
           sudo podman run --rm ${{ matrix.image }} bash -c '
             set -x
-            systemctl get-default
-            ls -la /etc/systemd/system/display-manager.service /usr/lib/systemd/system/display-manager.service 2>&1
-            systemctl is-enabled plasmalogin.service getty@tty1.service 2>&1
-            systemctl cat plasmalogin.service 2>&1 | grep -E "After|Wants|Requires|Conflicts|ExecStart|Condition"
-            systemctl cat plymouth-quit-wait.service 2>&1 | grep -E "After|Exec"
-            ls /etc/systemd/system/multi-user.target.wants /etc/systemd/system/graphical.target.wants 2>&1
-            cat /etc/plasmalogin.conf; ls /etc/plasmalogin.conf.d /usr/lib/plasmalogin/plasmalogin.conf.d
-            cat /usr/lib/plasmalogin/plasmalogin.conf.d/* 2>&1
-            ls -la /usr/lib/modules/*/initramfs.img
-            cat /usr/lib/bootc/kargs.d/*
+            find /usr/share/plasma /etc/xdg /usr/share/kde-settings /etc/skel -type f 2>/dev/null | xargs grep -l -i "wallpaper\|Image=" 2>/dev/null | head -30
+            ls -R /usr/share/plasma/look-and-feel/com.valve.vapor.desktop/contents | head -40
+            cat /usr/share/plasma/look-and-feel/com.valve.vapor.desktop/contents/layouts/*.js 2>/dev/null | head -60
+            grep -rn -i "wallpaper" /usr/share/plasma/shells/org.kde.plasma.desktop/contents 2>/dev/null | head -20
+            cat /usr/share/plasma/shells/org.kde.plasma.desktop/contents/defaults 2>/dev/null
+            ls /usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/
+            ls /etc/xdg/autostart /etc/skel/.config/autostart
+            grep -rn "Steam\|steam" /etc/xdg/autostart /etc/skel/.config/autostart 2>/dev/null | head
+            ls /usr/share/gnome-shell/extensions/logomenu@aryan_k/ /usr/share/gnome-shell/extensions/logomenu@aryan_k/Resources 2>/dev/null | head -40
+            grep -o "custom-icon[a-z-]*\|use-custom-icon" -r /usr/share/gnome-shell/extensions/logomenu@aryan_k/schemas 2>/dev/null | sort -u
+            ls /etc/dconf/db/ /etc/dconf/db/distro.d 2>/dev/null
           '
