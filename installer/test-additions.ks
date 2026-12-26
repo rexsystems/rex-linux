@@ -1,0 +1,82 @@
+# Added to the installer kickstart for the automated test in CI only.
+text
+lang en_US.UTF-8
+keyboard us
+timezone UTC --utc
+zerombr
+clearpart --all --initlabel --disklabel=gpt
+autopart --type=btrfs
+rootpw --lock
+user --name=rex --password=rex --plaintext --groups=wheel
+poweroff
+
+%pre --log=/tmp/rex-test-pre.log
+#!/bin/bash
+# Let the installer pull from the CI runner's local registry over plain HTTP.
+mkdir -p /etc/containers/registries.conf.d
+cat > /etc/containers/registries.conf.d/99-rex-test.conf <<CONF
+[[registry]]
+location = "10.0.2.2:5000"
+insecure = true
+CONF
+%end
+
+%post --log=/root/rex-test-post.log
+#!/bin/bash
+set -x
+# Same trust for the installed system, so it could update from the test registry.
+mkdir -p /etc/containers/registries.conf.d
+cp /etc/containers/registries.conf.d/99-rex-test.conf /etc/containers/registries.conf.d/ 2>/dev/null || cat > /etc/containers/registries.conf.d/99-rex-test.conf <<CONF
+[[registry]]
+location = "10.0.2.2:5000"
+insecure = true
+CONF
+
+# Log in automatically so CI can take a picture of the desktop.
+mkdir -p /etc/plasmalogin.conf.d /etc/gdm
+cat > /etc/plasmalogin.conf.d/90-rex-test.conf <<CONF
+[Autologin]
+User=rex
+Session=plasma
+CONF
+if [ -f /etc/gdm/custom.conf ]; then
+    sed -i '/^\[daemon\]/a AutomaticLoginEnable=True\nAutomaticLogin=rex' /etc/gdm/custom.conf
+else
+    printf '[daemon]\nAutomaticLoginEnable=True\nAutomaticLogin=rex\n' > /etc/gdm/custom.conf
+fi
+
+# Report what booted to the serial console, which CI reads.
+cat > /etc/rex-test-report.sh <<'SH'
+#!/bin/bash
+exec > /dev/ttyS0 2>&1
+echo "REX-TEST: begin"
+for i in $(seq 1 90); do
+    if pgrep -x plasmashell >/dev/null || pgrep -x gnome-shell >/dev/null; then break; fi
+    sleep 2
+done
+echo "REX-TEST: os $(. /etc/os-release; echo "$PRETTY_NAME | $VARIANT | $VERSION")"
+echo "REX-TEST: kernel $(uname -r)"
+echo "REX-TEST: booted $(bootc status --format json 2>/dev/null | jq -r '.status.booted.image.image.image')"
+echo "REX-TEST: state $(systemctl is-system-running)"
+echo "REX-TEST: failed $(systemctl --failed --no-legend --plain | awk '{print $1}' | tr '\n' ' ')"
+if pgrep -x plasmashell >/dev/null; then echo "REX-TEST: desktop plasmashell running"; fi
+if pgrep -x gnome-shell >/dev/null; then echo "REX-TEST: desktop gnome-shell running"; fi
+echo "REX-TEST: rex $(rex version)"
+echo "REX-TEST: apps $(rpm -q tarn azalea | tr '\n' ' ')"
+echo "REX-TEST: swappiness $(sysctl -n vm.swappiness) qdisc $(sysctl -n net.core.default_qdisc)"
+echo "REX-TEST: lookandfeel $(kreadconfig6 --file /etc/xdg/kdeglobals --group KDE --key LookAndFeelPackage 2>/dev/null)"
+echo "REX-TEST: end"
+SH
+chmod +x /etc/rex-test-report.sh
+cat > /etc/systemd/system/rex-test-report.service <<'UNIT'
+[Unit]
+Description=Report Rex Linux test results to the serial console
+After=graphical.target
+[Service]
+Type=oneshot
+ExecStart=/etc/rex-test-report.sh
+[Install]
+WantedBy=graphical.target
+UNIT
+systemctl enable rex-test-report.service
+%end

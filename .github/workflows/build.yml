@@ -61,13 +61,16 @@ jobs:
           shellcheck system_files/shared/usr/bin/rex branding/render.sh build_files/build.sh
           shellcheck -s bash -e SC2148 build_files/steps/*.sh system_files/shared/usr/share/bash-completion/completions/rex
 
-      - name: Get Cairn
-        continue-on-error: true
+      - name: Get the RexSystems apps
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download --repo rexsystems/cairn --pattern '*x86_64.rpm' --dir extra_rpms
-          ls -la extra_rpms
+          for app in tarn azalea cairn; do
+            gh release download --repo "rexsystems/$app" --pattern '*x86_64.rpm' --dir "extra_rpms/$app" \
+              || echo "::warning::Could not download $app"
+            rm -f extra_rpms/$app/*debug*.rpm
+          done
+          ls -laR extra_rpms
 
       - name: Version
         id: version

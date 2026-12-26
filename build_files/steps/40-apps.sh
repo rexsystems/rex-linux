@@ -1,20 +1,17 @@
-# RexSystems apps: Tarn (music) and Azalea (SSH) from their dnf repositories,
-# Cairn from its latest GitHub release when the workflow downloaded it.
-# The repos are switched off afterwards; new app versions arrive with each
-# daily image build.
-retry() { local n; for n in 1 2 3 4 5; do "$@" && return 0; sleep $((n * 5)); done; return 1; }
-
-retry curl -fsSLo /etc/yum.repos.d/tarn.repo https://updates.tarn.rexsystems.me/rpm/tarn.repo
-retry curl -fsSLo /etc/yum.repos.d/azalea.repo https://updates.azalea.rexsystems.me/rpm/azalea.repo
-retry dnf5 -y install tarn azalea
-
+# RexSystems apps: Tarn (music), Azalea (SSH) and Cairn, from the x86_64 RPMs
+# of their latest GitHub releases (the workflow downloads them into
+# extra_rpms/<app>/). New app versions arrive with each daily image build.
 shopt -s nullglob
-cairn=("$CTX"/extra_rpms/*.rpm)
-if (( ${#cairn[@]} )); then
-    dnf5 -y install "${cairn[@]}"
-else
-    echo "No Cairn package was provided to this build; skipping Cairn"
-fi
-
-sed -i 's/^enabled=1/enabled=0/' /etc/yum.repos.d/tarn.repo /etc/yum.repos.d/azalea.repo
+installed=()
+for app in tarn azalea cairn; do
+    rpms=("$CTX/extra_rpms/$app"/*.rpm)
+    if (( ${#rpms[@]} == 0 )); then
+        echo "::warning::No $app package was provided to this build; skipping $app"
+        continue
+    fi
+    dnf5 -y install "${rpms[@]}"
+    installed+=("$app")
+done
+echo "RexSystems apps installed: ${installed[*]:-none}"
+# Tarn and Azalea must be there; Cairn is a bonus.
 rpm -q tarn azalea

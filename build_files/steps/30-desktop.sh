@@ -17,6 +17,7 @@ if [[ "$DESKTOP" == kde ]]; then
     touch "$defaults"
     kwriteconfig6 --file "$defaults" --group kdeglobals --group General --key ColorScheme RexEmber
     kwriteconfig6 --file "$defaults" --group Wallpaper --key Image RexEmber
+    kwriteconfig6 --file "$defaults" --group KSplash --key Theme org.kde.breeze.desktop
     echo "--- $defaults"; cat "$defaults"
 
     # New users read /etc/xdg/kdeglobals before they have their own, so put
