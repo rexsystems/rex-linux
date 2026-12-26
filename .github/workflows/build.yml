@@ -10,6 +10,8 @@ on:
       - '.github/workflows/inspect.yml'
       - 'installer/**'
       - '.github/workflows/iso.yml'
+      - '.github/scripts/**'
+      - 'LICENSE'
   pull_request:
     branches: [main]
   schedule:

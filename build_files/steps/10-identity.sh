@@ -12,7 +12,7 @@ cat > /usr/share/ublue-os/image-info.json <<JSON
 {
   "image-name": "${IMAGE_NAME}",
   "image-vendor": "rexsystems",
-  "image-ref": "ostree-image-signed:docker://ghcr.io/rexsystems/${IMAGE_NAME}",
+  "image-ref": "ostree-unverified-registry:ghcr.io/rexsystems/${IMAGE_NAME}",
   "image-tag": "latest",
   "image-branch": "stable",
   "base-image-name": "${DESKTOP}",

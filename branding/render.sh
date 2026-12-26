@@ -25,7 +25,6 @@ for name in ember paper night; do
     "KPlugin": {
         "Authors": [{ "Name": "RexSystems" }],
         "Id": "Rex${name^}",
-        "License": "CC-BY-SA-4.0",
         "Name": "Rex ${name^}"
     }
 }

@@ -2,7 +2,6 @@
     "KPlugin": {
         "Authors": [{ "Name": "RexSystems" }],
         "Id": "RexPaper",
-        "License": "CC-BY-SA-4.0",
         "Name": "Rex Paper"
     }
 }
