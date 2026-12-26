@@ -76,11 +76,11 @@ footer{padding:48px 0 64px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
 @media(max-width:900px){
- .hero .wrap,.split{grid-template-columns:1fr;gap:36px}
+ .hero .wrap,.split{grid-template-columns:minmax(0,1fr);gap:36px}
  .hero .wrap{padding-top:48px}
- .row{grid-template-columns:1fr;gap:6px}
+ .row{grid-template-columns:minmax(0,1fr);gap:6px}
  .row p+p{grid-column:1;margin-top:0}
- .shots{grid-template-columns:1fr}
+ .shots{grid-template-columns:minmax(0,1fr)}
  .top nav{gap:16px}
  .top nav .hide-sm{display:none}
  section{padding:64px 0}
