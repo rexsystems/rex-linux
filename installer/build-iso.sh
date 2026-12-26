@@ -25,12 +25,17 @@ listing=$(curl -fsSL --retry 5 "$mirror/")
 iso_name=$(grep -oE "Fedora-Everything-netinst-x86_64-${FEDORA}-[0-9.]+\.iso" <<<"$listing" | sort -u | tail -1)
 sum_name=$(grep -oE "Fedora-Everything-${FEDORA}-[0-9.]+-x86_64-CHECKSUM" <<<"$listing" | sort -u | tail -1)
 [[ -n "$iso_name" && -n "$sum_name" ]] || { echo "Can't find the Fedora $FEDORA netinstall ISO at $mirror" >&2; exit 1; }
-[[ -f "$cache/$iso_name" ]] || curl -fSL --retry 5 -o "$cache/$iso_name" "$mirror/$iso_name"
+[[ -f "$cache/$iso_name" ]] || curl -fsSL --retry 5 -o "$cache/$iso_name" "$mirror/$iso_name"
 curl -fsSL --retry 5 -o "$cache/$sum_name" "$mirror/$sum_name"
 
 # Check Fedora's signature on the checksum file, then the ISO's checksum.
 keyring=$(mktemp)
-gpg --dearmor < "/etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-${FEDORA}-primary" > "$keyring"
+keyfile=""
+for k in "/etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-${FEDORA}-primary" "/etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-${FEDORA}-x86_64"; do
+    [[ -f "$k" ]] && { keyfile=$k; break; }
+done
+[[ -n "$keyfile" ]] || { ls /etc/pki/rpm-gpg/ >&2; echo "No Fedora $FEDORA signing key found" >&2; exit 1; }
+gpg --dearmor < "$keyfile" > "$keyring"
 gpgv --keyring "$keyring" "$cache/$sum_name"
 (cd "$cache" && grep -F "($iso_name)" "$sum_name" | sha256sum -c -)
 
