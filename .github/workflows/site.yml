@@ -1,0 +1,40 @@
+name: Site preview
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/site.yml']
+  workflow_dispatch:
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+      - name: Check links to local files
+        run: |
+          cd site
+          for f in *.html; do
+            grep -oE '(src|href)="[^"#:]+"' "$f" | sed -E 's/.*="([^"]+)"/\1/' | sed 's|^/||' | while read -r p; do
+              [ -z "$p" ] && continue
+              [ -e "$p" ] || { echo "::warning::$f links to missing $p"; case "$p" in *.png) ;; *) exit 1 ;; esac; }
+            done
+          done
+      - name: Screenshots
+        run: |
+          cd site
+          python3 -m http.server 8080 >/dev/null 2>&1 &
+          sleep 2
+          mkdir -p ../preview
+          for page in index install; do
+            for size in 1440,2600 390,3000; do
+              google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=$size \
+                --screenshot="../preview/$page-${size%%,*}.png" "http://localhost:8080/$page.html"
+            done
+          done
+          ls -la ../preview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-preview
+          path: preview/
+          retention-days: 7

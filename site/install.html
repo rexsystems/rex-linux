@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install Rex Linux</title>
+<meta name="description" content="How to install Rex Linux: write the ISO to a USB stick, boot it, pick KDE Plasma or GNOME, and enroll the Secure Boot key.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#fe5218">
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="/"><img src="img/icon.svg" alt="">Rex Linux</a>
+  <nav>
+    <a href="/#download">Download</a>
+    <a href="install.html">Install</a>
+    <a class="hide-sm" href="/#rex">The rex command</a>
+    <a href="https://github.com/rexsystems/rex-linux">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<section>
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Install guide</p>
+      <h2>From USB stick to desktop in about twenty minutes.</h2>
+      <p class="note">You need a 64-bit PC, a USB stick of 2 GB or more, an internet connection, and at least 64 GB of disk. Installing erases the disk you choose, so back up first.</p>
+    </div>
+    <ol class="steps">
+      <li><div><h3>Download the installer</h3>
+        <p><a href="https://github.com/rexsystems/rex-linux/releases/latest/download/rex-linux-45-x86_64.iso">rex-linux-45-x86_64.iso</a>. The SHA-256 checksum is next to it on the <a href="https://github.com/rexsystems/rex-linux/releases/latest">release page</a>.</p></div></li>
+      <li><div><h3>Write it to a USB stick</h3>
+        <p>Use <a href="https://fedoraproject.org/workstation/download">Fedora Media Writer</a> or <a href="https://etcher.balena.io">balenaEtcher</a> on Windows, macOS or Linux. On Linux you can also use <code>dd</code>, replacing <code>sdX</code> with your stick:</p>
+        <pre>sudo dd if=rex-linux-45-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync</pre></div></li>
+      <li><div><h3>Boot from the stick</h3>
+        <p>Restart and open your PC's boot menu (often F12, F11, F8 or Esc). Pick the USB stick. If you plan to keep Secure Boot on, leave it on; the installer is signed.</p></div></li>
+      <li><div><h3>Pick a desktop</h3>
+        <p><b>Install Rex Linux (KDE Plasma)</b> starts after ten seconds. Choose <b>Install Rex Linux (GNOME)</b> if you prefer GNOME. The right graphics driver is picked from your card.</p></div></li>
+      <li><div><h3>Answer the installer's questions</h3>
+        <p>Connect to the internet if you're on Wi-Fi, pick the disk, create your user, then press Begin Installation. The installer downloads about 5 GB.</p></div></li>
+      <li><div><h3>Enroll the Secure Boot key</h3>
+        <p>On the first restart a blue <b>MOK management</b> screen appears. Choose <b>Enroll MOK</b>, then <b>Continue</b>, then <b>Yes</b>, and type the password <code>universalblue</code>. Then <b>Reboot</b>.</p>
+        <p>This lets the kernel and the NVIDIA driver load with Secure Boot on. If you skip it with Secure Boot on, the PC won't start Rex Linux; run <code>ujust enroll-secure-boot-key</code> later, or turn Secure Boot off.</p></div></li>
+      <li><div><h3>Done</h3>
+        <p>Log in, open a terminal and type <code>rex</code> to see what you can change. Updates install themselves; restart now and then to use them.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="switch">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Already on an image-based system?</p>
+      <h2>Switch without reinstalling.</h2>
+      <p class="note">From Fedora Silverblue, Kinoite, Bazzite, Bluefin, Aurora or any bootc system. Your files and Flatpaks stay; the previous system stays in the boot menu.</p>
+    </div>
+    <ol class="steps">
+      <li><div><h3>Pick your edition and switch</h3>
+        <pre>sudo bootc switch ghcr.io/rexsystems/rex-linux-nvidia:latest</pre>
+        <p>Use <code>rex-linux</code>, <code>rex-linux-nvidia</code>, <code>rex-linux-gnome</code> or <code>rex-linux-gnome-nvidia</code>. On older systems without bootc: <code>rpm-ostree rebase ostree-unverified-registry:ghcr.io/rexsystems/rex-linux:latest</code></p></div></li>
+      <li><div><h3>Restart</h3>
+        <p>If you came from a system that wasn't from Universal Blue and you use Secure Boot, enroll the key with <code>ujust enroll-secure-boot-key</code> before restarting.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <p class="kicker">If something goes wrong</p>
+      <h2>Common fixes.</h2>
+    </div>
+    <div class="rows">
+      <div class="row"><h3>Black screen after an update</h3><p>Restart and pick the second entry in the boot menu to start the previous version. Then run <code>rex rollback</code> to keep using it until a fix arrives.</p></div>
+      <div class="row"><h3>The installer can't download</h3><p>It needs the internet. Click Network &amp; Host Name in the installer and connect, then try again.</p></div>
+      <div class="row"><h3>Wrong graphics edition</h3><p>Run <code>rex edition --nvidia</code> or <code>rex edition --no-nvidia</code> and restart.</p></div>
+      <div class="row"><h3>Something else</h3><p>Open an issue on <a href="https://github.com/rexsystems/rex-linux/issues">GitHub</a> with what you did and what you saw.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Rex Linux by <a href="https://rexsystems.me">RexSystems</a></span>
+    <span><a href="/">Home</a> · <a href="https://github.com/rexsystems/rex-linux">Source</a> · <a href="https://github.com/rexsystems/rex-linux/issues">Report a problem</a></span>
+  </div>
+</footer>
+</body>
+</html>
