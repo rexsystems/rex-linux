@@ -1,0 +1,5 @@
+# Watching and listening: VLC, mpv, Spotify, Jellyfin
+org.videolan.VLC
+io.mpv.Mpv
+com.spotify.Client
+com.github.iwalton3.jellyfin-media-player

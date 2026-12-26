@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "RexSystems" }],
+        "Id": "RexEmber",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Rex Ember"
+    }
+}

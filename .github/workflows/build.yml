@@ -1,0 +1,134 @@
+name: Build Rex Linux
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'site/**'
+      - '.github/workflows/site.yml'
+      - '.github/workflows/inspect.yml'
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '20 6 * * *'   # daily, after Bazzite's own builds
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  REGISTRY: ghcr.io/rexsystems
+
+jobs:
+  build:
+    name: ${{ matrix.image }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: rex-linux
+            base: ghcr.io/ublue-os/bazzite:stable
+            desktop: kde
+            gpu: amd
+          - image: rex-linux-nvidia
+            base: ghcr.io/ublue-os/bazzite-nvidia-open:stable
+            desktop: kde
+            gpu: nvidia
+          - image: rex-linux-gnome
+            base: ghcr.io/ublue-os/bazzite-gnome:stable
+            desktop: gnome
+            gpu: amd
+          - image: rex-linux-gnome-nvidia
+            base: ghcr.io/ublue-os/bazzite-gnome-nvidia-open:stable
+            desktop: gnome
+            gpu: nvidia
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+
+      - name: Free disk space
+        uses: ublue-os/remove-unwanted-software@695eb75bc387dbcd9685a8e72d23439d8686cba6
+
+      - name: Check shell scripts
+        run: |
+          shellcheck system_files/shared/usr/bin/rex branding/render.sh build_files/build.sh
+          shellcheck -s bash -e SC2148 build_files/steps/*.sh system_files/shared/usr/share/bash-completion/completions/rex
+
+      - name: Get Cairn
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo rexsystems/cairn --pattern '*x86_64.rpm' --dir extra_rpms
+          ls -la extra_rpms
+
+      - name: Version
+        id: version
+        run: |
+          set -euo pipefail
+          base_version=$(skopeo inspect --no-tags "docker://${{ matrix.base }}" | jq -r '.Labels["org.opencontainers.image.version"]')
+          fedora=${base_version%%.*}
+          [[ "$fedora" =~ ^[0-9]+$ ]]
+          version="${fedora}.$(date -u +%Y%m%d)"
+          echo "fedora=$fedora" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Base $base_version -> Rex Linux $version"
+
+      - name: Build image
+        run: |
+          set -euxo pipefail
+          sudo podman build \
+            --pull=newer \
+            --build-arg BASE_IMAGE=${{ matrix.base }} \
+            --build-arg IMAGE_NAME=${{ matrix.image }} \
+            --build-arg DESKTOP=${{ matrix.desktop }} \
+            --build-arg GPU=${{ matrix.gpu }} \
+            --build-arg VERSION_TAG=${{ steps.version.outputs.version }} \
+            --label org.opencontainers.image.version=${{ steps.version.outputs.version }} \
+            --label org.opencontainers.image.revision=${{ github.sha }} \
+            --label org.opencontainers.image.created=$(date -u +%Y-%m-%dT%H:%M:%SZ) \
+            --tag localhost/${{ matrix.image }}:build \
+            --file Containerfile .
+
+      - name: Check the built image
+        run: |
+          set -euxo pipefail
+          sudo podman run --rm localhost/${{ matrix.image }}:build bash -c '
+            cat /usr/lib/os-release
+            rex help | head -3
+            rpm -q tarn azalea
+            rpm -qa | grep -i cairn || echo "Cairn not included in this build"
+            bootc container lint
+          '
+
+      - name: Push to GHCR
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        id: push
+        run: |
+          set -euxo pipefail
+          echo "${{ secrets.GITHUB_TOKEN }}" | sudo podman login ghcr.io -u "${{ github.actor }}" --password-stdin
+          for tag in latest "${{ steps.version.outputs.fedora }}" "${{ steps.version.outputs.version }}"; do
+            sudo podman push --digestfile=/tmp/digest localhost/${{ matrix.image }}:build "${REGISTRY}/${{ matrix.image }}:${tag}"
+          done
+          echo "digest=$(cat /tmp/digest)" >> "$GITHUB_OUTPUT"
+
+      - name: Install cosign
+        if: steps.push.outcome == 'success'
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: 'v3.1.5'
+
+      - name: Sign image (keyless, GitHub OIDC)
+        if: steps.push.outcome == 'success'
+        run: |
+          set -euxo pipefail
+          echo "${{ secrets.GITHUB_TOKEN }}" | cosign login ghcr.io -u "${{ github.actor }}" --password-stdin
+          # Old bundle format: the one containers/image (bootc, podman) can verify.
+          cosign sign -y --new-bundle-format=false --use-signing-config=false "${REGISTRY}/${{ matrix.image }}@${{ steps.push.outputs.digest }}"

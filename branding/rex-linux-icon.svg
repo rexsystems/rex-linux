@@ -1,7 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <title>Rex Linux</title>
 <rect width="512" height="512" rx="112" fill="#100e0b"/>
-<g fill="#FE5218"><polygon points="88,96 164,96 164,416 88,416 134,256"/>
-<path d="M164,96 H276 A96,96 0 0 1 276,288 H164 V218 H272 A26,26 0 0 0 272,166 H164 Z"/>
-<polygon points="222,288 306,288 386,416 302,416"/></g><rect x="356" y="380" width="72" height="36" fill="#f6eddb"/>
+<g transform="translate(-16,0)"><g fill="#FE5218"><polygon points="88,96 166,96 166,416 88,416 134,256"/><path d="M160,96 H276 A96,96 0 0 1 276,288 H160 V218 H272 A26,26 0 0 0 272,166 H160 Z"/><polygon points="217,280 301,280 386,416 302,416"/></g><rect x="396" y="380" width="60" height="36" fill="#f6eddb"/></g>
 </svg>

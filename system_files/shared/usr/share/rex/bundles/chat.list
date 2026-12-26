@@ -1,0 +1,5 @@
+# Messaging: Discord, Signal, Telegram, Element
+com.discordapp.Discord
+org.signal.Signal
+org.telegram.desktop
+im.riot.Riot

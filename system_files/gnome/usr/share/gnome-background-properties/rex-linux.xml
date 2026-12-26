@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
+<wallpapers>
+  <wallpaper deleted="false">
+    <name>Rex Ember</name>
+    <filename>/usr/share/backgrounds/rex/rex-ember.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#100e0b</pcolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Rex Paper</name>
+    <filename>/usr/share/backgrounds/rex/rex-paper.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#f6eddb</pcolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Rex Night</name>
+    <filename>/usr/share/backgrounds/rex/rex-night.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#0b0a08</pcolor>
+  </wallpaper>
+</wallpapers>

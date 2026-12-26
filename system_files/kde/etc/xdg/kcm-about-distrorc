@@ -1,0 +1,5 @@
+[General]
+LogoPath=/usr/share/pixmaps/system-logo-white.png
+Name=Rex Linux
+Website=https://linux.rexsystems.me
+Variant=KDE Plasma

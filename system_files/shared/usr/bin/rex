@@ -1,0 +1,344 @@
+#!/usr/bin/bash
+# rex: one command to update, switch, tune and theme Rex Linux.
+# Source: https://github.com/rexsystems/rex-linux
+set -euo pipefail
+
+readonly IMAGE_INFO=/usr/share/ublue-os/image-info.json
+readonly BUNDLE_DIR=/usr/share/rex/bundles
+readonly WALLPAPER_DIR=/usr/share/backgrounds/rex
+readonly REGISTRY=ghcr.io/rexsystems
+readonly ORANGE="#FE5218"
+
+bold=$'\e[1m' dim=$'\e[2m' red=$'\e[31m' org=$'\e[38;2;254;82;24m' rst=$'\e[0m'
+if [[ ! -t 1 ]]; then bold='' dim='' red='' org='' rst=''; fi
+
+die() { printf '%srex:%s %s\n' "$red" "$rst" "$*" >&2; exit 1; }
+say() { printf '%s==>%s %s\n' "$org" "$rst" "$*"; }
+need() { command -v "$1" >/dev/null 2>&1 || die "$1 isn't installed on this system"; }
+
+confirm() {
+    local answer
+    [[ "${REX_YES:-0}" == 1 ]] && return 0
+    read -r -p "$1 [y/N] " answer || return 1
+    [[ "$answer" =~ ^[Yy]([Ee][Ss])?$ ]]
+}
+
+as_root() {
+    if [[ $EUID -eq 0 ]]; then "$@"; else sudo "$@"; fi
+}
+
+info_field() {
+    [[ -r "$IMAGE_INFO" ]] || { echo unknown; return; }
+    jq -r --arg k "$1" '.[$k] // "unknown"' "$IMAGE_INFO"
+}
+
+desktop() {
+    case "${XDG_CURRENT_DESKTOP:-}" in
+        *KDE*) echo kde ;;
+        *GNOME*) echo gnome ;;
+        *) echo none ;;
+    esac
+}
+
+usage() {
+    cat <<USAGE
+${org}R_${rst} ${bold}rex${rst}: update, switch, tune and theme Rex Linux
+
+${bold}System${rst}
+  rex info                      What's running: edition, version, image
+  rex update                    Update the system, Flatpaks and firmware
+  rex rollback                  Boot the previous system image next time
+  rex edition                   Show the editions you can switch to
+  rex edition kde|gnome [--nvidia|--no-nvidia]
+                                Switch desktop or GPU driver (keeps your files)
+
+${bold}Speed${rst}
+  rex perf                      Show the power profile and CPU scheduler
+  rex perf performance|balanced|power-saver
+  rex perf scheduler lavd|bpfland|rusty|off
+                                Pick a sched_ext CPU scheduler (lavd suits games)
+
+${bold}Look${rst}
+  rex theme dark|light          Switch between Rex Ember and Rex Paper
+  rex theme accent <color>      Accent color: a #hex value, or orange, blue,
+                                green, purple, pink, red, teal, yellow, slate
+  rex theme wallpaper <name|file>
+                                ember, paper, night, or a path to an image
+  rex theme reset               Back to the Rex defaults
+
+${bold}Apps${rst}
+  rex apps                      List the app bundles
+  rex apps install <bundle>...  Install bundles from Flathub
+
+Add ${dim}--yes${rst} to skip questions.
+USAGE
+}
+
+# ---------- system ----------
+
+cmd_info() {
+    local booted=""
+    if command -v bootc >/dev/null; then
+        booted=$(bootc status --format json 2>/dev/null | jq -r '.status.booted.image.image.image // empty' 2>/dev/null || true)
+    fi
+    if command -v fastfetch >/dev/null && [[ -t 1 ]]; then fastfetch || true; fi
+    printf '%sEdition%s   %s\n' "$bold" "$rst" "$(info_field image-name)"
+    printf '%sVersion%s   %s\n' "$bold" "$rst" "$(info_field version-pretty)"
+    printf '%sFedora%s    %s\n' "$bold" "$rst" "$(info_field fedora-version)"
+    printf '%sImage%s     %s\n' "$bold" "$rst" "${booted:-$(info_field image-ref)}"
+}
+
+cmd_update() {
+    if command -v uupd >/dev/null; then
+        say "Updating the system, Flatpaks and firmware"
+        as_root uupd
+    else
+        say "Updating the system image"
+        as_root bootc upgrade
+        if command -v flatpak >/dev/null; then
+            say "Updating Flatpaks"
+            flatpak update -y
+        fi
+    fi
+    say "Done. Restart to use the new system image if one was downloaded."
+}
+
+cmd_rollback() {
+    need bootc
+    confirm "Boot the previous system image on the next restart?" || exit 0
+    as_root bootc rollback
+    say "Restart to boot the previous image."
+}
+
+edition_name() { # desktop gpu
+    local name=rex-linux
+    [[ "$1" == gnome ]] && name+=-gnome
+    [[ "$2" == nvidia ]] && name+=-nvidia
+    echo "$name"
+}
+
+current_gpu() { [[ "$(info_field image-name)" == *-nvidia ]] && echo nvidia || echo amd; }
+current_desktop() { [[ "$(info_field image-name)" == *-gnome* ]] && echo gnome || echo kde; }
+
+cmd_edition() {
+    if [[ $# -eq 0 ]]; then
+        cat <<EDITIONS
+You're on ${bold}$(info_field image-name)${rst}.
+
+  rex-linux               KDE Plasma, AMD and Intel graphics
+  rex-linux-nvidia        KDE Plasma, NVIDIA (GTX 16 series, RTX 20 series and newer)
+  rex-linux-gnome         GNOME, AMD and Intel graphics
+  rex-linux-gnome-nvidia  GNOME, NVIDIA (GTX 16 series, RTX 20 series and newer)
+
+Switch with: rex edition kde|gnome [--nvidia|--no-nvidia]
+EDITIONS
+        return
+    fi
+    local de gpu
+    de=$(current_desktop) gpu=$(current_gpu)
+    for arg in "$@"; do
+        case "$arg" in
+            kde|plasma) de=kde ;;
+            gnome) de=gnome ;;
+            --nvidia|nvidia) gpu=nvidia ;;
+            --no-nvidia|amd|intel) gpu=amd ;;
+            *) die "unknown option: $arg (see: rex edition)" ;;
+        esac
+    done
+    local target
+    target="$REGISTRY/$(edition_name "$de" "$gpu"):latest"
+    if [[ "$(edition_name "$de" "$gpu")" == "$(info_field image-name)" ]]; then
+        say "You're already on $(info_field image-name)."
+        return
+    fi
+    need bootc
+    echo "This downloads ${bold}$target${rst} and boots it after a restart."
+    echo "Your files, settings and Flatpaks stay. You can go back with: rex rollback"
+    confirm "Switch now?" || exit 0
+    as_root bootc switch "$target"
+    say "Restart to finish switching."
+}
+
+# ---------- speed ----------
+
+cmd_perf() {
+    local sub=${1:-status}
+    case "$sub" in
+        status)
+            if command -v powerprofilesctl >/dev/null; then
+                printf '%sPower profile%s  %s\n' "$bold" "$rst" "$(powerprofilesctl get 2>/dev/null || echo unknown)"
+            fi
+            if command -v scxctl >/dev/null; then
+                printf '%sCPU scheduler%s  %s\n' "$bold" "$rst" "$(scxctl get 2>/dev/null || echo 'default (EEVDF)')"
+            fi
+            ;;
+        performance|balanced|power-saver)
+            need powerprofilesctl
+            powerprofilesctl set "$sub"
+            say "Power profile set to $sub."
+            ;;
+        scheduler)
+            shift || true
+            perf_scheduler "${1:-}"
+            ;;
+        *) die "unknown option: $sub (see: rex help)" ;;
+    esac
+}
+
+perf_scheduler() {
+    local sched=${1:-}
+    need scxctl
+    case "$sched" in
+        lavd|bpfland|rusty)
+            as_root systemctl enable --now scx_loader.service
+            if scxctl get 2>/dev/null | grep -qi 'not running\|none\|^$'; then
+                scxctl start --sched "$sched"
+            else
+                scxctl switch --sched "$sched" || scxctl start --sched "$sched"
+            fi
+            as_root tee /etc/scx_loader.toml >/dev/null <<TOML
+# Written by rex perf scheduler
+default_sched = "scx_$sched"
+default_mode = "Auto"
+TOML
+            say "Using scx_$sched now and after restarts. Undo with: rex perf scheduler off"
+            ;;
+        off)
+            scxctl stop 2>/dev/null || true
+            as_root systemctl disable --now scx_loader.service
+            as_root rm -f /etc/scx_loader.toml
+            say "Back to the kernel's default scheduler."
+            ;;
+        *) die "pick one: lavd, bpfland, rusty or off" ;;
+    esac
+}
+
+# ---------- look ----------
+
+accent_hex() {
+    case "${1,,}" in
+        orange|rex) echo "$ORANGE" ;;
+        blue) echo "#3584e4" ;;
+        teal) echo "#2190a4" ;;
+        green) echo "#3a944a" ;;
+        yellow) echo "#c88800" ;;
+        red) echo "#e62d42" ;;
+        pink) echo "#d56199" ;;
+        purple) echo "#9141ac" ;;
+        slate) echo "#6f8396" ;;
+        \#[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]) echo "$1" ;;
+        *) die "unknown color: $1" ;;
+    esac
+}
+
+gnome_accent() { # GNOME only has named accents; map a hex to the nearest name
+    local c=${1,,}
+    [[ "$c" == rex ]] && c=orange
+    case "$c" in
+        orange|blue|teal|green|yellow|red|pink|purple|slate) echo "$c" ;;
+        *) echo orange ;;
+    esac
+}
+
+wallpaper_path() {
+    case "$1" in
+        ember|paper|night) echo "$WALLPAPER_DIR/rex-$1.png" ;;
+        *) [[ -f "$1" ]] || die "no such image: $1"; realpath "$1" ;;
+    esac
+}
+
+cmd_theme() {
+    local sub=${1:-} de
+    de=$(desktop)
+    [[ "$de" != none ]] || die "run this inside your desktop session"
+    case "$sub" in
+        dark|light)
+            if [[ "$de" == kde ]]; then
+                plasma-apply-colorscheme "$([[ "$sub" == dark ]] && echo RexEmber || echo RexPaper)"
+            else
+                gsettings set org.gnome.desktop.interface color-scheme "$([[ "$sub" == dark ]] && echo prefer-dark || echo default)"
+            fi
+            say "Switched to $sub."
+            ;;
+        accent)
+            [[ -n "${2:-}" ]] || die "pick a color, for example: rex theme accent orange"
+            if [[ "$de" == kde ]]; then
+                plasma-apply-colorscheme --accent-color "$(accent_hex "$2")"
+            else
+                gsettings set org.gnome.desktop.interface accent-color "$(gnome_accent "$2")"
+            fi
+            say "Accent color changed."
+            ;;
+        wallpaper)
+            [[ -n "${2:-}" ]] || die "pick one: ember, paper, night, or a path to an image"
+            local file
+            file=$(wallpaper_path "$2")
+            if [[ "$de" == kde ]]; then
+                plasma-apply-wallpaperimage "$file"
+            else
+                gsettings set org.gnome.desktop.background picture-uri "file://$file"
+                gsettings set org.gnome.desktop.background picture-uri-dark "file://$file"
+            fi
+            say "Wallpaper changed."
+            ;;
+        reset)
+            cmd_theme dark
+            cmd_theme accent orange
+            cmd_theme wallpaper ember
+            ;;
+        *) die "pick one: dark, light, accent, wallpaper or reset" ;;
+    esac
+}
+
+# ---------- apps ----------
+
+cmd_apps() {
+    local sub=${1:-list}
+    case "$sub" in
+        list)
+            local f
+            for f in "$BUNDLE_DIR"/*.list; do
+                printf '%s%-10s%s %s\n' "$bold" "$(basename "$f" .list)" "$rst" "$(sed -n 's/^# //p' "$f" | head -1)"
+            done
+            echo
+            echo "Install with: rex apps install <bundle>..."
+            ;;
+        install)
+            shift
+            [[ $# -gt 0 ]] || die "name at least one bundle (see: rex apps)"
+            need flatpak
+            local bundle apps=()
+            for bundle in "$@"; do
+                [[ -f "$BUNDLE_DIR/$bundle.list" ]] || die "no bundle called $bundle (see: rex apps)"
+                mapfile -t -O "${#apps[@]}" apps < <(grep -v '^\s*#' "$BUNDLE_DIR/$bundle.list" | grep -v '^\s*$')
+            done
+            say "Installing ${#apps[@]} apps from Flathub"
+            flatpak install -y --noninteractive flathub "${apps[@]}"
+            ;;
+        *) die "unknown option: $sub (see: rex apps)" ;;
+    esac
+}
+
+main() {
+    local args=()
+    for a in "$@"; do
+        if [[ "$a" == --yes || "$a" == -y ]]; then REX_YES=1; else args+=("$a"); fi
+    done
+    set -- "${args[@]+"${args[@]}"}"
+    local cmd=${1:-help}
+    shift || true
+    case "$cmd" in
+        info) cmd_info ;;
+        update|upgrade) cmd_update ;;
+        rollback) cmd_rollback ;;
+        edition|switch) cmd_edition "$@" ;;
+        perf|performance) cmd_perf "$@" ;;
+        theme) cmd_theme "$@" ;;
+        apps|app) cmd_apps "$@" ;;
+        help|-h|--help) usage ;;
+        version|--version) info_field version-pretty ;;
+        *) usage >&2; exit 1 ;;
+    esac
+}
+
+main "$@"

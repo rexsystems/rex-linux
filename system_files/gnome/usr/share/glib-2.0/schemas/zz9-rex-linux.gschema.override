@@ -1,0 +1,14 @@
+# Rex Linux GNOME defaults. Sorted after Bazzite's overrides so these win.
+[org.gnome.desktop.background]
+picture-uri='file:///usr/share/backgrounds/rex/rex-ember.png'
+picture-uri-dark='file:///usr/share/backgrounds/rex/rex-ember.png'
+picture-options='zoom'
+primary-color='#100e0b'
+
+[org.gnome.desktop.screensaver]
+picture-uri='file:///usr/share/backgrounds/rex/rex-ember.png'
+primary-color='#100e0b'
+
+[org.gnome.desktop.interface]
+color-scheme='prefer-dark'
+accent-color='orange'

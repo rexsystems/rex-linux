@@ -1,0 +1,32 @@
+# bash completion for rex
+_rex() {
+    local cur prev words cword
+    _init_completion 2>/dev/null || { cur=${COMP_WORDS[COMP_CWORD]}; prev=${COMP_WORDS[COMP_CWORD-1]}; cword=$COMP_CWORD; words=("${COMP_WORDS[@]}"); }
+    if [[ $cword -eq 1 ]]; then
+        mapfile -t COMPREPLY < <(compgen -W "info update rollback edition perf theme apps help version" -- "$cur")
+        return
+    fi
+    case "${words[1]}" in
+        edition) mapfile -t COMPREPLY < <(compgen -W "kde gnome --nvidia --no-nvidia" -- "$cur") ;;
+        perf)
+            if [[ $prev == scheduler ]]; then
+                mapfile -t COMPREPLY < <(compgen -W "lavd bpfland rusty off" -- "$cur")
+            else
+                mapfile -t COMPREPLY < <(compgen -W "status performance balanced power-saver scheduler" -- "$cur")
+            fi ;;
+        theme)
+            case "$prev" in
+                accent) mapfile -t COMPREPLY < <(compgen -W "orange blue teal green yellow red pink purple slate" -- "$cur") ;;
+                wallpaper) mapfile -t COMPREPLY < <(compgen -f -W "ember paper night" -- "$cur") ;;
+                *) mapfile -t COMPREPLY < <(compgen -W "dark light accent wallpaper reset" -- "$cur") ;;
+            esac ;;
+        apps)
+            if [[ $cword -eq 2 ]]; then
+                mapfile -t COMPREPLY < <(compgen -W "list install" -- "$cur")
+            else
+                local b; b=$(find /usr/share/rex/bundles -name "*.list" -printf "%f\n" 2>/dev/null | sed "s/\.list$//")
+                mapfile -t COMPREPLY < <(compgen -W "$b" -- "$cur")
+            fi ;;
+    esac
+}
+complete -F _rex rex
