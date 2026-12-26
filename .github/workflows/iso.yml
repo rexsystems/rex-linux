@@ -17,9 +17,11 @@ on:
         type: boolean
         default: true
 
+# Queue runs instead of cancelling: a skipped run (after a cancelled image
+# build) must not stop a test that's already going.
 concurrency:
   group: iso-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   FEDORA: "45"
