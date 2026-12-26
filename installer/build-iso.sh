@@ -58,12 +58,34 @@ ANSI_COLOR="0;38;2;254;82;24"
 HOME_URL="https://linux.rexsystems.me"
 BUG_REPORT_URL="https://github.com/rexsystems/rex-linux/issues"
 OSR
+# Older installers take the product name from /.buildstamp instead.
+cat > "$prod/.buildstamp" <<STAMP
+[Main]
+Product=Rex Linux
+Version=${FEDORA}
+BugURL=https://github.com/rexsystems/rex-linux/issues
+IsFinal=True
+UUID=$(date -u +%Y%m%d%H%M).x86_64
+Variant=Everything
+[Compose]
+Lorax=mkksiso
+STAMP
 brand=$here/../branding
-rsvg-convert -h 140 "$brand/rex-linux-glyph-white.svg" -o "$prod/usr/share/anaconda/pixmaps/sidebar-logo.png"
-for img in sidebar-bg topbar-bg; do
-    printf '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#100e0b"/></svg>' \
-        | rsvg-convert -w 64 -h 64 -o "$prod/usr/share/anaconda/pixmaps/$img.png"
-done
+px=$prod/usr/share/anaconda/pixmaps
+# Sidebar logo with room around it, on the ink sidebar; ink top bar.
+rsvg-convert -h 96 "$brand/rex-linux-glyph.svg" -o "$work/glyph.png"
+python3 - "$work/glyph.png" "$px/sidebar-logo.png" <<'PY'
+import base64, subprocess, sys
+src, dst = sys.argv[1], sys.argv[2]
+b64 = base64.b64encode(open(src, "rb").read()).decode()
+svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="180" height="160">'
+       f'<image x="36" y="32" height="96" width="109" xlink:href="data:image/png;base64,{b64}"/></svg>')
+subprocess.run(["rsvg-convert", "-o", dst], input=svg.encode(), check=True)
+PY
+printf '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="2400"><rect width="600" height="2400" fill="#100e0b"/></svg>' \
+    | rsvg-convert -o "$px/sidebar-bg.png"
+printf '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#100e0b"/></svg>' \
+    | rsvg-convert -o "$px/topbar-bg.png"
 (cd "$prod" && find . | cpio -o -H newc --quiet | gzip -9) > "$work/updates.img"
 
 # Rebrand the boot menus first. mkksiso then rebuilds the EFI boot image from
