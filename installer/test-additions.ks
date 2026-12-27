@@ -81,7 +81,7 @@ if pgrep -x plasmashell >/dev/null; then echo "REX-TEST: desktop plasmashell run
 if pgrep -x gnome-shell >/dev/null; then echo "REX-TEST: desktop gnome-shell running"; fi
 echo "REX-TEST: rex $(rex version)"
 echo "REX-TEST: apps $(rpm -q tarn azalea cairn | tr '\n' ' ')"
-echo "REX-TEST: swappiness $(sysctl -n vm.swappiness) qdisc $(sysctl -n net.core.default_qdisc) nmi $(sysctl -n kernel.nmi_watchdog)"
+echo "REX-TEST: swappiness $(sysctl -n vm.swappiness) qdisc $(sysctl -n net.core.default_qdisc) tcp $(sysctl -n net.ipv4.tcp_congestion_control) nmi $(sysctl -n kernel.nmi_watchdog)"
 echo "REX-TEST: lookandfeel $(kreadconfig6 --file /etc/xdg/kdeglobals --group KDE --key LookAndFeelPackage 2>/dev/null)"
 echo "REX-TEST: flatpaks $(flatpak list --app --columns=application 2>/dev/null | tr '\n' ' ')"
 journalctl -b -p err --no-pager -q | tail -25 | sed 's/^/REX-TEST: err /'
