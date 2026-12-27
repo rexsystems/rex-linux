@@ -1,144 +1,202 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rex Linux: a fast Fedora desktop by RexSystems</title>
-<meta name="description" content="Rex Linux is a free, open source Fedora desktop built on Bazzite. Signed NVIDIA drivers, image updates you can roll back, gaming tuned out of the box, and one rex command to change it all.">
-<link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<meta property="og:title" content="Rex Linux">
-<meta property="og:description" content="A fast, customizable Fedora desktop. Free and open source.">
-<meta property="og:image" content="https://linux.rexsystems.me/img/og.png">
-<meta property="og:url" content="https://linux.rexsystems.me/">
-<meta name="theme-color" content="#fe5218">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rex Linux – Fedora 45 with KDE Plasma or GNOME</title>
+  <meta name="description" content="Download Rex Linux, a free Fedora desktop built on Bazzite. Choose KDE Plasma or GNOME, play games with Steam and Proton, and roll back system updates.">
+  <link rel="canonical" href="https://linux.rexsystems.me/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rex Linux">
+  <meta property="og:title" content="Rex Linux – Fedora 45 with KDE Plasma or GNOME">
+  <meta property="og:description" content="A free Fedora desktop built on Bazzite, with Steam, Proton and updates you can roll back.">
+  <meta property="og:url" content="https://linux.rexsystems.me/">
+  <meta property="og:image" content="https://linux.rexsystems.me/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rex Linux with Dolphin and Konsole on KDE Plasma">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f8f5ed">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>try { if (localStorage.getItem('rex-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <script src="site.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="wrap top">
-  <a class="brand" href="/"><img src="img/icon.svg" alt="">Rex Linux</a>
-  <nav>
-    <a href="#download">Download</a>
+  <a class="brand" href="/" aria-label="Rex Linux home">Rex Linux</a>
+  <nav id="nav" aria-label="Main">
+    <a href="/#features">Features</a>
+    <a href="/#editions">Editions</a>
+    <a href="/#rex">The rex command</a>
     <a href="install.html">Install</a>
-    <a class="hide-sm" href="#rex">The rex command</a>
-    <a href="https://github.com/rexsystems/rex-linux">GitHub</a>
+    <a href="/#download">Download</a>
   </nav>
+  <div class="tools">
+    <a class="github" href="https://github.com/rexsystems/rex-linux" aria-label="GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 018 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8Z"/></svg>
+      <span>GitHub</span>
+    </a>
+    <button class="theme icon" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
+    </button>
+    <button class="menu icon" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
 </header>
 
-<div class="hero" id="download">
-  <div class="wrap">
-    <div>
-      <h1><span>Rex</span><span>Linux</span></h1>
-      <p class="lede">A Fedora desktop that's fast out of the box, games well, updates itself and lets you undo any update.</p>
-      <a class="get" href="https://github.com/rexsystems/rex-linux/releases/latest/download/rex-linux-45-x86_64.iso">Download Rex Linux 45 <small>ISO, 1.2 GB</small></a>
-      <p class="facts">Free and open source · 64-bit PCs · <a href="install.html">How to install</a><br>
-        The installer downloads the system as it goes, so keep the PC online.<br>
-        <a href="https://github.com/rexsystems/rex-linux/releases/latest">Checksums and older builds</a></p>
+<main class="wrap" id="main">
+  <section class="hero" id="download" aria-labelledby="name">
+    <div class="intro">
+      <h1 id="name">Rex Linux</h1>
+      <p class="lead">Built on Fedora 45 and Bazzite.</p>
+      <p class="summary">Choose KDE Plasma or GNOME. Steam and Proton come preinstalled, and you can roll back a system update from the boot menu.</p>
+      <div class="actions">
+        <a class="download" aria-label="Download ISO for Rex Linux 45" href="https://github.com/rexsystems/rex-linux/releases/latest/download/rex-linux-45-x86_64.iso">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+          Download ISO
+        </a>
+        <a class="guide" href="install.html">Install guide <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <p class="facts">1.2 GB <span>·</span> 64-bit PCs <span>·</span> Internet required</p>
+      <p class="releases"><a href="https://github.com/rexsystems/rex-linux/releases/latest">Checksums</a> and <a href="https://github.com/rexsystems/rex-linux/releases">older builds</a></p>
     </div>
-    <figure><img src="img/desktop-kde.png" width="1280" height="800" alt="The Rex Linux KDE Plasma desktop with the Rex Ember wallpaper"></figure>
-  </div>
-</div>
 
-<main>
-<section>
-  <div class="wrap split">
-    <div>
-      <p class="kicker">What's in it</p>
-      <h2>Fedora underneath. Less fiddling on top.</h2>
-    </div>
-    <div class="rows">
-      <div class="row"><h3>Built on Fedora 45 and Bazzite</h3><p>Rex Linux takes Bazzite, the gaming desktop from the Universal Blue project, and adds the Rex look, tools and tuning. You get Fedora's packages and Bazzite's gaming kernel, Steam, Proton and controller support.</p></div>
-      <div class="row"><h3>NVIDIA that works with Secure Boot</h3><p>The NVIDIA editions ship NVIDIA's open kernel driver, already built and signed by Universal Blue. The installer queues that signing key for you, so you can keep Secure Boot on. Needs a GTX 16 or RTX 20 series card or newer.</p></div>
-      <div class="row"><h3>Updates you can undo</h3><p>The whole system is one image, rebuilt every day. It updates in the background and switches over when you restart. If an update breaks something, pick the previous version in the boot menu, or run <code>rex rollback</code>.</p></div>
-      <div class="row"><h3>Tuned for speed</h3><p>Compressed swap in RAM with matching memory settings, BBR with fair queueing for the network, no hard-lockup watchdog waking every core, and no waiting for the network before the login screen.</p><p>For games, <code>rex perf scheduler lavd</code> turns on a sched_ext CPU scheduler made for low latency.</p></div>
-      <div class="row"><h3>Easy to make your own</h3><p>Switch between KDE Plasma and GNOME, or between the NVIDIA and AMD/Intel drivers, without reinstalling. Change the theme, accent color and wallpaper from the terminal or the usual settings apps. Install app bundles with one command.</p></div>
-      <div class="row"><h3>RexSystems apps included</h3><p><a href="https://tarn.rexsystems.me">Tarn</a> for music, <a href="https://azalea.rexsystems.me">Azalea</a> for SSH and <a href="https://cairn.rexsystems.me">Cairn</a> come installed. Everything else is a click away on Flathub.</p></div>
-    </div>
-  </div>
-</section>
+    <figure class="gallery" aria-label="Rex Linux screenshots">
+      <a class="screen" href="img/preview.webp" aria-label="Enlarge desktop preview">
+        <img src="img/preview.webp" width="1280" height="800" fetchpriority="high" alt="KDE Plasma preview with Dolphin and Konsole showing the Rex Ember theme">
+      </a>
+      <figcaption class="views">
+        <div class="choices" aria-label="Choose a screenshot" role="group">
+          <a href="img/preview.webp" aria-current="true" data-alt="KDE Plasma preview with Dolphin and Konsole showing the Rex Ember theme">Preview</a>
+          <a href="img/desktop-kde.png" data-alt="Rex Linux KDE Plasma desktop from the VM install test">KDE Plasma</a>
+          <a href="img/desktop-gnome.png" data-alt="Rex Linux GNOME Activities overview from the VM install test">GNOME</a>
+          <a href="img/installer.png" data-alt="Rex Linux 45 installer language selection">Installer</a>
+        </div>
+        <a class="expand icon" href="img/preview.webp" aria-label="Enlarge screenshot">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
+        </a>
+      </figcaption>
+    </figure>
+    <dialog aria-label="Screenshot viewer">
+      <form method="dialog">
+        <span class="caption"></span>
+        <button class="icon" aria-label="Close screenshot" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      </form>
+      <a class="original" href="img/preview.webp" aria-label="Open full-size image"><img width="1280" height="800" alt=""></a>
+    </dialog>
+  </section>
 
-<section>
-  <div class="wrap">
-    <p class="kicker">Screenshots</p>
-    <h2>What you'll see.</h2>
-    <div class="shots">
-      <figure><img src="img/desktop-kde.png" loading="lazy" alt="Rex Linux with KDE Plasma"><figcaption>KDE Plasma edition</figcaption></figure>
-      <figure><img src="img/desktop-gnome.png" loading="lazy" alt="Rex Linux with GNOME"><figcaption>GNOME edition</figcaption></figure>
-      <figure><img src="img/installer.png" loading="lazy" alt="The Rex Linux installer"><figcaption>The installer</figcaption></figure>
+  <section id="features">
+    <h2>What’s included</h2>
+    <div class="features">
+      <div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h10c2 0 3.1 1.4 3.6 3.5L22 17a2.6 2.6 0 0 1-4.5 2l-3.4-3.5H9.9L6.5 19A2.6 2.6 0 0 1 2 17l1.4-7.5C3.9 7.4 5 6 7 6Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2.8-2h.1"/></svg>
+        <h3>Steam and Proton</h3>
+        <p>Sign in to Steam to play your library. Bazzite supplies the gaming kernel, controller support and Proton for Windows games.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7m7-11v5l3 2"/></svg>
+        <h3>Reversible updates</h3>
+        <p>Rex downloads the next system image in the background. Restart to use it, or select the previous version at boot and run <code>rex rollback</code> to keep it.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5Z"/><path d="m8 12 3 3 5-6"/></svg>
+        <h3>NVIDIA with Secure Boot</h3>
+        <p>The NVIDIA editions include the open kernel driver signed by Universal Blue. The installer queues the key for you to enroll on your first restart.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M9 21h6m-3-4v4M3 8h18M9 8v9"/></svg>
+        <h3>Two desktops</h3>
+        <p>Start with KDE Plasma or GNOME. Switch later with <code>rex edition</code> and keep your files and Flatpaks. Both desktops include the Rex Ember and Paper themes.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a10 10 0 1 1 16 0zM12 14l5-6M5 12h1m1-5 1 1m4-4v2m6 6h1"/><circle cx="12" cy="14" r="1"/></svg>
+        <h3>Performance controls</h3>
+        <p>Rex uses compressed swap in RAM and BBR with fair queueing for network traffic. For games, try the low-latency CPU scheduler with <code>rex perf scheduler lavd</code>.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7m-3.5-3.5v7"/></svg>
+        <h3>RexSystems apps</h3>
+        <p>Listen to music with <a href="https://tarn.rexsystems.me">Tarn</a>, connect to servers with <a href="https://azalea.rexsystems.me">Azalea</a> or launch Minecraft with <a href="https://cairn.rexsystems.me">Cairn</a>. All three come installed.</p>
+      </div>
     </div>
-    <p class="note">Taken from the automatic install test that runs on every build, in a virtual machine.</p>
-  </div>
-</section>
+  </section>
 
-<section>
-  <div class="wrap">
-    <p class="kicker">Editions</p>
-    <h2>Four editions. The installer picks one for you.</h2>
-    <table>
-      <thead><tr><th>Edition</th><th>Desktop</th><th>Graphics</th><th class="hide-sm">Image</th></tr></thead>
+  <section id="editions">
+    <h2>Four editions, one ISO</h2>
+    <p>Pick a desktop in the boot menu. The installer detects your graphics card and selects the matching image.</p>
+    <table aria-label="Rex Linux editions">
+      <thead><tr><th>Edition</th><th>Desktop</th><th>Graphics</th><th>System image</th></tr></thead>
       <tbody>
-        <tr><td>Rex Linux</td><td>KDE Plasma</td><td>AMD, Intel, older NVIDIA</td><td class="hide-sm"><code>ghcr.io/rexsystems/rex-linux</code></td></tr>
-        <tr><td>Rex Linux NVIDIA</td><td>KDE Plasma</td><td>NVIDIA GTX 16, RTX 20 and newer</td><td class="hide-sm"><code>ghcr.io/rexsystems/rex-linux-nvidia</code></td></tr>
-        <tr><td>Rex Linux GNOME</td><td>GNOME</td><td>AMD, Intel, older NVIDIA</td><td class="hide-sm"><code>ghcr.io/rexsystems/rex-linux-gnome</code></td></tr>
-        <tr><td>Rex Linux GNOME NVIDIA</td><td>GNOME</td><td>NVIDIA GTX 16, RTX 20 and newer</td><td class="hide-sm"><code>ghcr.io/rexsystems/rex-linux-gnome-nvidia</code></td></tr>
+        <tr><th scope="row">Rex Linux</th><td>KDE Plasma</td><td>AMD, Intel, older NVIDIA</td><td><code>ghcr.io/rexsystems/rex-linux</code></td></tr>
+        <tr><th scope="row">Rex Linux NVIDIA</th><td>KDE Plasma</td><td>NVIDIA GTX 16, RTX 20 and newer</td><td><code>ghcr.io/rexsystems/rex-linux-nvidia</code></td></tr>
+        <tr><th scope="row">Rex Linux GNOME</th><td>GNOME</td><td>AMD, Intel, older NVIDIA</td><td><code>ghcr.io/rexsystems/rex-linux-gnome</code></td></tr>
+        <tr><th scope="row">Rex Linux GNOME NVIDIA</th><td>GNOME</td><td>NVIDIA GTX 16, RTX 20 and newer</td><td><code>ghcr.io/rexsystems/rex-linux-gnome-nvidia</code></td></tr>
       </tbody>
     </table>
-    <p class="note">Choose KDE Plasma or GNOME in the installer's boot menu. The graphics driver is chosen from the card it finds. Already on Fedora Atomic, Bazzite or another bootc system? <a href="install.html#switch">Switch with one command</a>.</p>
-  </div>
-</section>
+    <p>Already on Fedora Atomic, Bazzite or another bootc system? <a href="install.html#switch">Switch without reinstalling</a>.</p>
+  </section>
 
-<section id="rex">
-  <div class="wrap split">
+  <section class="split" id="rex">
     <div>
-      <p class="kicker">The rex command</p>
-      <h2>One command for the things you'd otherwise look up.</h2>
-      <p class="note">Open a terminal and type <code>rex</code>. Every change asks first, and system changes can be rolled back.</p>
+      <h2>The rex command</h2>
+      <p>Open a terminal and type <code>rex</code> to see every option. For example, <code>rex edition gnome</code> switches you to GNOME on your next restart.</p>
+      <a href="https://github.com/rexsystems/rex-linux/blob/main/system_files/shared/usr/bin/rex">Read the script on GitHub</a>
     </div>
-<pre class="term"><b>$</b> rex
-<b>R_</b> rex: update, switch, tune and theme Rex Linux
+    <div class="terminal">
+      <div class="prompt"><span>$</span> rex</div>
+      <details open>
+        <summary>System</summary>
+        <dl>
+          <dt>rex info</dt><dd>Show the current edition, version and image.</dd>
+          <dt>rex update</dt><dd>Update the system, Flatpaks and firmware.</dd>
+          <dt>rex rollback</dt><dd>Boot the previous system image on the next restart.</dd>
+          <dt>rex edition kde|gnome [--nvidia|--no-nvidia]</dt><dd>Switch desktops or graphics drivers.</dd>
+        </dl>
+      </details>
+      <details>
+        <summary>Performance</summary>
+        <dl>
+          <dt>rex perf</dt><dd>Show the current power profile and CPU scheduler.</dd>
+          <dt>rex perf performance|balanced|power-saver</dt><dd>Choose a power profile.</dd>
+          <dt>rex perf scheduler lavd|bpfland|rusty|off</dt><dd>Change the sched_ext scheduler or turn it off.</dd>
+        </dl>
+      </details>
+      <details>
+        <summary>Appearance</summary>
+        <dl>
+          <dt>rex theme dark|light</dt><dd>Switch between Rex Ember and Rex Paper.</dd>
+          <dt>rex theme accent &lt;color&gt;</dt><dd>Set an accent color by name or hex value.</dd>
+          <dt>rex theme wallpaper &lt;name|file&gt;</dt><dd>Choose ember, paper, night or your own file.</dd>
+          <dt>rex theme reset</dt><dd>Restore the defaults.</dd>
+        </dl>
+      </details>
+      <details>
+        <summary>Apps</summary>
+        <dl>
+          <dt>rex apps</dt><dd>List the available Flatpak bundles.</dd>
+          <dt>rex apps install &lt;bundle&gt;...</dt><dd>Install one or more of creator, dev, gaming, chat, office and media.</dd>
+        </dl>
+      </details>
+    </div>
+  </section>
 
-System
-  rex info                      <i>What's running: edition, version, image</i>
-  rex update                    <i>Update the system, Flatpaks and firmware</i>
-  rex rollback                  <i>Boot the previous system image next time</i>
-  rex edition kde|gnome [--nvidia|--no-nvidia]
-                                <i>Switch desktop or GPU driver (keeps your files)</i>
-
-Speed
-  rex perf performance|balanced|power-saver
-  rex perf scheduler lavd|bpfland|rusty|off
-                                <i>Pick a sched_ext CPU scheduler (lavd suits games)</i>
-
-Look
-  rex theme dark|light          <i>Switch between Rex Ember and Rex Paper</i>
-  rex theme accent &lt;color&gt;      <i>Accent color: a #hex value or a name</i>
-  rex theme wallpaper &lt;name|file&gt;
-  rex theme reset               <i>Back to the Rex defaults</i>
-
-Apps
-  rex apps install &lt;bundle&gt;...  <i>creator, dev, gaming, chat, office, media</i></pre>
-  </div>
-</section>
-
-<section>
-  <div class="wrap split">
+  <section class="split">
+    <h2>Free and open source</h2>
     <div>
-      <p class="kicker">Open source</p>
-      <h2>Every line that builds it is on GitHub.</h2>
+      <p>Rex Linux builds on <a href="https://fedoraproject.org">Fedora</a> and <a href="https://universal-blue.org">Universal Blue</a>’s <a href="https://bazzite.gg">Bazzite</a>. The installer, system images and website are built from <a href="https://github.com/rexsystems/rex-linux">rexsystems/rex-linux</a> under the Apache 2.0 license.</p>
+      <p>Each image is signed with Sigstore and can be verified with <code>cosign verify</code>. Before an ISO is published, a virtual machine installs each edition and checks that its desktop starts.</p>
     </div>
-    <div class="rows">
-      <div class="row"><h3>Built in the open</h3><p>The images, installer and this site are built by GitHub Actions from <a href="https://github.com/rexsystems/rex-linux">rexsystems/rex-linux</a>, under the Apache 2.0 license. Each image is signed in the build with Sigstore, so you can check where it came from with <code>cosign verify</code>.</p></div>
-      <div class="row"><h3>Tested before it ships</h3><p>Each build installs itself into a virtual machine, boots, and checks that the desktop starts before an installer is published.</p></div>
-      <div class="row"><h3>Standing on good work</h3><p>Rex Linux exists because of <a href="https://fedoraproject.org">Fedora</a>, <a href="https://universal-blue.org">Universal Blue</a> and <a href="https://bazzite.gg">Bazzite</a>. Bugs that come from them are best reported to them; anything Rex-specific goes to <a href="https://github.com/rexsystems/rex-linux/issues">our issues</a>.</p></div>
-    </div>
-  </div>
-</section>
+  </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>Rex Linux by <a href="https://rexsystems.me">RexSystems</a></span>
-    <span><a href="install.html">Install guide</a> · <a href="https://github.com/rexsystems/rex-linux">Source</a> · <a href="https://github.com/rexsystems/rex-linux/issues">Report a problem</a></span>
-  </div>
+<footer class="wrap">
+  <span>Rex Linux by <a href="https://rexsystems.me">RexSystems</a></span>
+  <div><a href="install.html">Install guide</a><a href="https://github.com/rexsystems/rex-linux">Source</a><a href="https://github.com/rexsystems/rex-linux/issues">Report a problem</a></div>
 </footer>
 </body>
 </html>
