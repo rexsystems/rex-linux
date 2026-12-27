@@ -36,6 +36,9 @@ CONF
 
 systemctl set-default graphical.target
 
+# Keep Steam's sign-in window out of the test's desktop pictures.
+rm -f /etc/skel/.config/autostart/steam.desktop /var/home/rex/.config/autostart/steam.desktop
+
 # Log in automatically so CI can take a picture of the desktop.
 mkdir -p /etc/plasmalogin.conf.d /etc/gdm
 cat > /etc/plasmalogin.conf.d/90-rex-test.conf <<CONF
@@ -61,6 +64,7 @@ for i in $(seq 1 45); do
     systemctl list-jobs --no-pager --no-legend | head -8 | sed 's/^/REX-PROGRESS:   job /'
     sleep 60
 done
+echo "REX-TEST: desktop-up"
 sleep 20
 # Give the first-boot app setup up to 20 minutes to finish.
 for i in $(seq 1 40); do

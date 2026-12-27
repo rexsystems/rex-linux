@@ -53,8 +53,12 @@ rm -f qmp.sock
 qpid=$!
 start=$SECONDS
 result=fail
+early=no
 while (( SECONDS - start < 4200 )); do
     sleep 15
+    if [[ $early == no ]] && grep -q "REX-TEST: desktop-up" boot-serial.log 2>/dev/null; then
+        sleep 40; shot desktop-early; early=yes
+    fi
     if grep -q "REX-TEST: end" boot-serial.log 2>/dev/null; then result=pass; break; fi
     kill -0 "$qpid" 2>/dev/null || break
     (( (SECONDS - start) % 300 < 15 )) && shot "boot-$(( (SECONDS - start) / 60 ))min"
