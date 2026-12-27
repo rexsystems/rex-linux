@@ -85,6 +85,10 @@ echo "REX-TEST: swappiness $(sysctl -n vm.swappiness) qdisc $(sysctl -n net.core
 echo "REX-TEST: lookandfeel $(kreadconfig6 --file /etc/xdg/kdeglobals --group KDE --key LookAndFeelPackage 2>/dev/null)"
 echo "REX-TEST: flatpaks $(flatpak list --app --columns=application 2>/dev/null | tr '\n' ' ')"
 journalctl -b -p err --no-pager -q | tail -25 | sed 's/^/REX-TEST: err /'
+for pid in $(coredumpctl list --no-legend --no-pager 2>/dev/null | awk '{print $5}'); do
+    coredumpctl info --no-pager "$pid" 2>/dev/null | grep -E '^ *(Command Line|Executable|Unit|User Unit|Slice|Signal):' | tr -s ' ' | tr '\n' ';' | sed 's/^/REX-TEST: crash /'
+    echo
+done
 echo "REX-TEST: end"
 SH
 chmod +x /etc/rex-test-report.sh

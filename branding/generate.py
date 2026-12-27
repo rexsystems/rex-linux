@@ -72,9 +72,9 @@ def wallpapers():
     out = HERE / "wallpapers"
     out.mkdir(exist_ok=True)
     head = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160">'
-    big = 'transform="translate(2140,520) scale(3.4)"'
+    big = 'transform="translate(1840,453) scale(3.2)"'
     (out / "rex-ember.svg").write_text(f'''{head}
-<defs><radialGradient id="g" cx="72%" cy="58%" r="62%"><stop offset="0" stop-color="#2b1509"/><stop offset="1" stop-color="{INK}"/></radialGradient></defs>
+<defs><radialGradient id="g" cx="70%" cy="58%" r="62%"><stop offset="0" stop-color="#2b1509"/><stop offset="1" stop-color="{INK}"/></radialGradient></defs>
 <rect width="3840" height="2160" fill="url(#g)"/>
 {grid(CREAM, 0.035)}
 <g {big}>{glyph(CREAM)}</g>
@@ -90,7 +90,7 @@ def wallpapers():
 <rect width="3840" height="2160" fill="#0b0a08"/>
 <g transform="translate(-260,-420) scale(7.4)" fill="none" stroke="{ORANGE}" stroke-opacity="0.55" stroke-width="1.2">{R}</g>
 <g transform="translate(-156,-316) scale(7.4)" fill="none" stroke="{CREAM}" stroke-opacity="0.08" stroke-width="0.6">{R}</g>
-<rect x="3264" y="1880" width="216" height="108" fill="{ORANGE}"/>
+<rect x="3080" y="1880" width="216" height="108" fill="{ORANGE}"/>
 </svg>
 ''')
 
