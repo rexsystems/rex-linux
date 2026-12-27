@@ -98,6 +98,7 @@ Description=Report Rex Linux test results to the serial console
 After=basic.target
 [Service]
 Type=simple
+Environment=HOME=/root
 ExecStart=/etc/rex-test-report.sh
 [Install]
 WantedBy=multi-user.target
