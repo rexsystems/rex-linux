@@ -1,0 +1,59 @@
+REX-TEST: begin
+REX-PROGRESS: minute 1 dm=inactive state=starting
+REX-PROGRESS:   job 283 uupd.timer                                  start waiting
+REX-PROGRESS:   job 420 remote-fs-pre.target                        start waiting
+REX-PROGRESS:   job 416 rpc-gssd.service                            start waiting
+REX-PROGRESS:   job 422 remote-cryptsetup.target                    start waiting
+REX-PROGRESS:   job 341 plymouth-quit-wait.service                  start waiting
+REX-PROGRESS:   job 402 cardwired.service                           start running
+REX-PROGRESS:   job 400 brew-setup.service                          start running
+REX-PROGRESS:   job 338 NetworkManager.service                      start waiting
+REX-TEST: begin
+REX-PROGRESS: minute 1 dm=inactive state=starting
+REX-PROGRESS:   job 430 accounts-daemon.service                     start running
+REX-PROGRESS:   job 423 remote-fs.target                            start waiting
+REX-PROGRESS:   job 380 bootloader-update.service                   start running
+REX-PROGRESS:   job 337 bazzite-flatpak-manager.service             start waiting
+REX-PROGRESS:   job 436 ublue-nvidia-flatpak-runtime-verify.service start waiting
+REX-PROGRESS:   job 408 cardwired.service                           start running
+REX-PROGRESS:   job 379 fedora-atomic-desktop-mandb-update.service  start running
+REX-PROGRESS:   job 336 network.target                              start waiting
+REX-TEST: desktop-up
+REX-TEST: os Rex Linux 45 | GNOME with NVIDIA | 45.20270102 (GNOME with NVIDIA)
+REX-TEST: kernel 7.3.9-ogc1.1.fc45.x86_64
+REX-TEST: booted 10.0.2.2:5000/rex-linux-gnome-nvidia:latest
+REX-TEST: state degraded
+REX-TEST: failed nvidia-cdi-refresh.path nvidia-cdi-refresh.service 
+REX-TEST: dm active /usr/lib/systemd/system/gdm.service
+REX-TEST: desktop gnome-shell running
+REX-TEST: rex 45.20270102
+REX-TEST: apps tarn-0.3.0+52-1.x86_64 azalea-0.5.0+20-1.x86_64 cairn-0.1.0+44-1.x86_64 
+REX-TEST: swappiness 180 qdisc fq tcp bbr nmi 0
+REX-TEST: lookandfeel 
+REX-TEST: flatpaks com.github.Matoking.protontricks com.github.tchx84.Flatseal com.mattjakeman.ExtensionManager com.vysp3r.ProtonPlus io.github.flattool.Warehouse io.missioncenter.MissionCenter org.gnome.Calculator org.gnome.Calendar org.gnome.Characters org.gnome.Firmware org.gnome.Loupe org.gnome.Papers org.gnome.Showtime org.gnome.TextEditor org.gnome.Weather org.gnome.baobab org.gnome.clocks org.mozilla.firefox 
+REX-TEST: err Jan 02 14:22:25 rex systemd-udevd[425]: /usr/lib/udev/rules.d/50-udev-default.rules:91 Failed to resolve group 'lp', ignoring: Unknown group
+REX-TEST: err Jan 02 14:22:25 rex systemd-udevd[425]: /usr/lib/udev/rules.d/50-udev-default.rules:93 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:22:25 rex systemd-udevd[425]: /usr/lib/udev/rules.d/50-udev-default.rules:101 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:22:25 rex systemd-udevd[425]: /usr/lib/udev/rules.d/50-udev-default.rules:102 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:22:25 rex systemd-udevd[425]: /usr/lib/udev/rules.d/50-udev-default.rules:103 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:22:25 rex systemd-udevd[425]: /usr/lib/udev/rules.d/50-udev-default.rules:104 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:22:25 rex systemd-udevd[425]: /usr/lib/udev/rules.d/50-udev-default.rules:105 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:22:25 rex systemd-udevd[425]: /usr/lib/udev/rules.d/50-udev-default.rules:106 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:22:25 rex systemd-udevd[425]: /usr/lib/udev/rules.d/50-udev-default.rules:107 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:22:25 rex systemd-udevd[425]: /usr/lib/udev/rules.d/50-udev-default.rules:116 Failed to resolve group 'kvm', ignoring: Unknown group
+REX-TEST: err Jan 02 14:22:25 rex systemd-udevd[425]: /usr/lib/udev/rules.d/50-udev-default.rules:121 Failed to resolve group 'kvm', ignoring: Unknown group
+REX-TEST: err Jan 02 14:22:25 rex systemd-udevd[425]: /usr/lib/udev/rules.d/50-udev-default.rules:123 Failed to resolve group 'kvm', ignoring: Unknown group
+REX-TEST: err Jan 02 14:22:25 rex systemd-udevd[425]: /usr/lib/udev/rules.d/50-udev-default.rules:125 Failed to resolve group 'kvm', ignoring: Unknown group
+REX-TEST: err Jan 02 14:22:25 rex systemd-udevd[425]: /usr/lib/udev/rules.d/60-block.rules:16 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:22:34 rex systemd-tmpfiles[1774]: "/home" already exists and is not a directory.
+REX-TEST: err Jan 02 14:22:34 rex systemd-tmpfiles[1774]: "/srv" already exists and is not a directory.
+REX-TEST: err Jan 02 14:22:34 rex systemd-tmpfiles[1774]: "/root" already exists and is not a directory.
+REX-TEST: err Jan 02 14:22:34 rex systemd-tmpfiles[1774]: fchmod() of / failed: Read-only file system
+REX-TEST: err Jan 02 14:22:35 rex systemd[1]: Failed to subscribe to NameOwnerChanged signal for 'fi.w1.wpa_supplicant1': Device or resource busy
+REX-TEST: err Jan 02 14:22:35 rex systemd[1]: Failed to start nvidia-cdi-refresh.service - Refresh NVIDIA CDI specification file.
+REX-TEST: err Jan 02 14:22:36 rex systemd[1]: Failed to start nvidia-cdi-refresh.service - Refresh NVIDIA CDI specification file.
+REX-TEST: err Jan 02 14:22:38 rex systemd[1]: Failed to start nvidia-cdi-refresh.service - Refresh NVIDIA CDI specification file.
+REX-TEST: err Jan 02 14:22:39 rex systemd[1]: Failed to start nvidia-cdi-refresh.service - Refresh NVIDIA CDI specification file.
+REX-TEST: err Jan 02 14:22:40 rex systemd[1]: Failed to start nvidia-cdi-refresh.service - Refresh NVIDIA CDI specification file.
+REX-TEST: err Jan 02 14:22:41 rex systemd[1]: Failed to start nvidia-cdi-refresh.service - Refresh NVIDIA CDI specification file.
+REX-TEST: end
