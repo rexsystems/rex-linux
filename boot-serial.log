@@ -1,0 +1,75 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0008 "Rex Linux" from HD(1,GPT,5EDABCD9-3A6A-4749-9CD9-34069BE754AC,0x800,0x12C000)/\EFI\fedora\shimx64.efi
+BdsDxe: starting Boot0008 "Rex Linux" from HD(1,GPT,5EDABCD9-3A6A-4749-9CD9-34069BE754AC,0x800,0x12C000)/\EFI\fedora\shimx64.efi
+[0m[30m[40m[2J[01;01H[0m[37m[40m[02;42HGRUB version 2.12
+
+[04;02H┌────────────────────────────────────────────────────────────────────────────────────────────────┐[05;02H││[06;02H││[07;02H││[08;02H││[09;02H││[10;02H││[11;02H││[12;02H││[13;02H││[14;02H││[15;02H││[16;02H││[17;02H││[18;02H││[19;02H││[20;02H││[21;02H││[22;02H││[23;02H││[24;02H└────────────────────────────────────────────────────────────────────────────────────────────────┘[25;02H[26;02H     Use the ▲ and ▼ keys to select which entry is highlighted.                              
+      Press enter to boot the selected OS, `e' to edit the commands before booting or `c' for 
+      a command-line. ESC to return previous menu.                                             [0m[30m[47m[05;03H*Rex Linux 45 (ostree:0)                                                                        [0m[37m[40m[06;03H UEFI Firmware Settings                                                                         [07;03H                                                                                                [08;03H                                                                                                [09;03H                                                                                                [10;03H                                                                                                [11;03H                                                                                                [12;03H                                                                                                [13;03H                                                                                                [14;03H                                                                                                [15;03H                                                                                                [16;03H                                                                                                [17;03H                                                                                                [18;03H                                                                                                [19;03H                                                                                                [20;03H                                                                                                [21;03H                                                                                                [22;03H                                                                                                [23;03H                                                                                                 [29;01H   The highlighted entry will be executed automatically in 1s.                                     [29;01H   The highlighted entry will be executed automatically in 0s.                                     [0m[30m[40m[2J[01;01H[0m[37m[40m[0m[30m[40m[2J[01;01H[0m[37m[40m  Booting `Rex Linux 45 (ostree:0)'
+
+REX-TEST: begin
+REX-PROGRESS: minute 1 dm=inactive state=starting
+REX-PROGRESS:   job 402 tuned.service                              start waiting
+REX-PROGRESS:   job 381 gssproxy.service                           start waiting
+REX-PROGRESS:   job 429 gdm.service                                start waiting
+REX-PROGRESS:   job 329 network-online.target                      start waiting
+REX-PROGRESS:   job 390 ModemManager.service                       start waiting
+REX-PROGRESS:   job 409 ublue-os-media-automount.service           start waiting
+REX-PROGRESS:   job 427 tuned-ppd.service                          start waiting
+REX-PROGRESS:   job 424 accounts-daemon.service                    start waiting
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0008 "Rex Linux" from HD(1,GPT,5EDABCD9-3A6A-4749-9CD9-34069BE754AC,0x800,0x12C000)/\EFI\fedora\shimx64.efi
+BdsDxe: starting Boot0008 "Rex Linux" from HD(1,GPT,5EDABCD9-3A6A-4749-9CD9-34069BE754AC,0x800,0x12C000)/\EFI\fedora\shimx64.efi
+[0m[30m[40m[2J[01;01H[0m[37m[40m[02;42HGRUB version 2.12
+
+[04;02H┌────────────────────────────────────────────────────────────────────────────────────────────────┐[05;02H││[06;02H││[07;02H││[08;02H││[09;02H││[10;02H││[11;02H││[12;02H││[13;02H││[14;02H││[15;02H││[16;02H││[17;02H││[18;02H││[19;02H││[20;02H││[21;02H││[22;02H││[23;02H││[24;02H└────────────────────────────────────────────────────────────────────────────────────────────────┘[25;02H[26;02H     Use the ▲ and ▼ keys to select which entry is highlighted.                              
+      Press enter to boot the selected OS, `e' to edit the commands before booting or `c' for 
+      a command-line. ESC to return previous menu.                                             [0m[30m[47m[05;03H*Rex Linux 45 (ostree:0)                                                                        [0m[37m[40m[06;03H Rex Linux 45 (ostree:1)                                                                        [07;03H UEFI Firmware Settings                                                                         [08;03H                                                                                                [09;03H                                                                                                [10;03H                                                                                                [11;03H                                                                                                [12;03H                                                                                                [13;03H                                                                                                [14;03H                                                                                                [15;03H                                                                                                [16;03H                                                                                                [17;03H                                                                                                [18;03H                                                                                                [19;03H                                                                                                [20;03H                                                                                                [21;03H                                                                                                [22;03H                                                                                                [23;03H                                                                                                 [29;01H   The highlighted entry will be executed automatically in 1s.                                     [29;01H   The highlighted entry will be executed automatically in 0s.                                     [0m[30m[40m[2J[01;01H[0m[37m[40m[0m[30m[40m[2J[01;01H[0m[37m[40m  Booting `Rex Linux 45 (ostree:0)'
+
+REX-TEST: begin
+REX-PROGRESS: minute 1 dm=inactive state=starting
+REX-PROGRESS:   job 421 bazzite-flatpak-manager.service            start waiting
+REX-PROGRESS:   job 401 bazzite-hardware-setup.service             start waiting
+REX-PROGRESS:   job 371 remote-cryptsetup.target                   start waiting
+REX-PROGRESS:   job 353 plymouth-quit-wait.service                 start waiting
+REX-PROGRESS:   job 390 rpc-statd-notify.service                   start waiting
+REX-PROGRESS:   job 326 network-online.target                      start waiting
+REX-PROGRESS:   job 397 bootloader-update.service                  start running
+REX-PROGRESS:   job 418 cardwired.service                          start running
+REX-TEST: desktop-up
+REX-TEST: os Rex Linux 45 | GNOME | 45.20270102 (GNOME)
+REX-TEST: kernel 7.3.9-ogc1.1.fc45.x86_64
+REX-TEST: booted 10.0.2.2:5000/rex-linux-gnome:latest
+REX-TEST: state running
+REX-TEST: failed 
+REX-TEST: dm active /usr/lib/systemd/system/gdm.service
+REX-TEST: desktop gnome-shell running
+REX-TEST: rex 45.20270102
+REX-TEST: apps tarn-0.3.0+52-1.x86_64 azalea-0.5.0+20-1.x86_64 cairn-0.1.0+44-1.x86_64 
+REX-TEST: swappiness 180 qdisc fq tcp bbr nmi 0
+REX-TEST: lookandfeel 
+REX-TEST: flatpaks com.github.Matoking.protontricks com.github.tchx84.Flatseal com.mattjakeman.ExtensionManager com.vysp3r.ProtonPlus io.github.flattool.Warehouse io.missioncenter.MissionCenter org.gnome.Calculator org.gnome.Calendar org.gnome.Characters org.gnome.Firmware org.gnome.Loupe org.gnome.Papers org.gnome.Showtime org.gnome.TextEditor org.gnome.Weather org.gnome.baobab org.gnome.clocks org.mozilla.firefox 
+REX-TEST: err Jan 02 14:21:53 rex systemd-udevd[380]: /usr/lib/udev/rules.d/50-udev-default.rules:84 Failed to resolve group 'video', ignoring: Unknown group
+REX-TEST: err Jan 02 14:21:53 rex systemd-udevd[380]: /usr/lib/udev/rules.d/50-udev-default.rules:86 Failed to resolve group 'lp', ignoring: Unknown group
+REX-TEST: err Jan 02 14:21:53 rex systemd-udevd[380]: /usr/lib/udev/rules.d/50-udev-default.rules:87 Failed to resolve group 'lp', ignoring: Unknown group
+REX-TEST: err Jan 02 14:21:53 rex systemd-udevd[380]: /usr/lib/udev/rules.d/50-udev-default.rules:88 Failed to resolve group 'lp', ignoring: Unknown group
+REX-TEST: err Jan 02 14:21:53 rex systemd-udevd[380]: /usr/lib/udev/rules.d/50-udev-default.rules:89 Failed to resolve group 'lp', ignoring: Unknown group
+REX-TEST: err Jan 02 14:21:53 rex systemd-udevd[380]: /usr/lib/udev/rules.d/50-udev-default.rules:90 Failed to resolve group 'lp', ignoring: Unknown group
+REX-TEST: err Jan 02 14:21:53 rex systemd-udevd[380]: /usr/lib/udev/rules.d/50-udev-default.rules:91 Failed to resolve group 'lp', ignoring: Unknown group
+REX-TEST: err Jan 02 14:21:53 rex systemd-udevd[380]: /usr/lib/udev/rules.d/50-udev-default.rules:93 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:21:53 rex systemd-udevd[380]: /usr/lib/udev/rules.d/50-udev-default.rules:101 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:21:53 rex systemd-udevd[380]: /usr/lib/udev/rules.d/50-udev-default.rules:102 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:21:53 rex systemd-udevd[380]: /usr/lib/udev/rules.d/50-udev-default.rules:103 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:21:53 rex systemd-udevd[380]: /usr/lib/udev/rules.d/50-udev-default.rules:104 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:21:53 rex systemd-udevd[380]: /usr/lib/udev/rules.d/50-udev-default.rules:105 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:21:53 rex systemd-udevd[380]: /usr/lib/udev/rules.d/50-udev-default.rules:106 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:21:53 rex systemd-udevd[380]: /usr/lib/udev/rules.d/50-udev-default.rules:107 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:21:53 rex systemd-udevd[380]: /usr/lib/udev/rules.d/50-udev-default.rules:116 Failed to resolve group 'kvm', ignoring: Unknown group
+REX-TEST: err Jan 02 14:21:53 rex systemd-udevd[380]: /usr/lib/udev/rules.d/50-udev-default.rules:121 Failed to resolve group 'kvm', ignoring: Unknown group
+REX-TEST: err Jan 02 14:21:53 rex systemd-udevd[380]: /usr/lib/udev/rules.d/50-udev-default.rules:123 Failed to resolve group 'kvm', ignoring: Unknown group
+REX-TEST: err Jan 02 14:21:53 rex systemd-udevd[380]: /usr/lib/udev/rules.d/50-udev-default.rules:125 Failed to resolve group 'kvm', ignoring: Unknown group
+REX-TEST: err Jan 02 14:21:53 rex systemd-udevd[380]: /usr/lib/udev/rules.d/60-block.rules:16 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:22:05 rex systemd-tmpfiles[1723]: "/home" already exists and is not a directory.
+REX-TEST: err Jan 02 14:22:05 rex systemd-tmpfiles[1723]: "/srv" already exists and is not a directory.
+REX-TEST: err Jan 02 14:22:05 rex systemd-tmpfiles[1723]: "/root" already exists and is not a directory.
+REX-TEST: err Jan 02 14:22:05 rex systemd-tmpfiles[1723]: fchmod() of / failed: Read-only file system
+REX-TEST: err Jan 02 14:22:06 rex systemd[1]: Failed to subscribe to NameOwnerChanged signal for 'fi.w1.wpa_supplicant1': Device or resource busy
+REX-TEST: end
