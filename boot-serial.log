@@ -1,0 +1,75 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0008 "Rex Linux" from HD(1,GPT,6BC0EDC1-B15F-49F5-A6A6-1E25EC749AC8,0x800,0x12C000)/\EFI\fedora\shimx64.efi
+BdsDxe: starting Boot0008 "Rex Linux" from HD(1,GPT,6BC0EDC1-B15F-49F5-A6A6-1E25EC749AC8,0x800,0x12C000)/\EFI\fedora\shimx64.efi
+[0m[30m[40m[2J[01;01H[0m[37m[40m[02;42HGRUB version 2.12
+
+[04;02H┌────────────────────────────────────────────────────────────────────────────────────────────────┐[05;02H││[06;02H││[07;02H││[08;02H││[09;02H││[10;02H││[11;02H││[12;02H││[13;02H││[14;02H││[15;02H││[16;02H││[17;02H││[18;02H││[19;02H││[20;02H││[21;02H││[22;02H││[23;02H││[24;02H└────────────────────────────────────────────────────────────────────────────────────────────────┘[25;02H[26;02H     Use the ▲ and ▼ keys to select which entry is highlighted.                              
+      Press enter to boot the selected OS, `e' to edit the commands before booting or `c' for 
+      a command-line. ESC to return previous menu.                                             [0m[30m[47m[05;03H*Rex Linux 45 (ostree:0)                                                                        [0m[37m[40m[06;03H UEFI Firmware Settings                                                                         [07;03H                                                                                                [08;03H                                                                                                [09;03H                                                                                                [10;03H                                                                                                [11;03H                                                                                                [12;03H                                                                                                [13;03H                                                                                                [14;03H                                                                                                [15;03H                                                                                                [16;03H                                                                                                [17;03H                                                                                                [18;03H                                                                                                [19;03H                                                                                                [20;03H                                                                                                [21;03H                                                                                                [22;03H                                                                                                [23;03H                                                                                                 [29;01H   The highlighted entry will be executed automatically in 1s.                                     [29;01H   The highlighted entry will be executed automatically in 0s.                                     [0m[30m[40m[2J[01;01H[0m[37m[40m[0m[30m[40m[2J[01;01H[0m[37m[40m  Booting `Rex Linux 45 (ostree:0)'
+
+REX-TEST: begin
+REX-PROGRESS: minute 1 dm=inactive state=starting
+REX-PROGRESS:   job 349 ublue-nvidia-flatpak-runtime-sync.service   start waiting
+REX-PROGRESS:   job 380 network.target                              start waiting
+REX-PROGRESS:   job 398 bazzite-flatpak-manager.service             start waiting
+REX-PROGRESS:   job 331 network-online.target                       start waiting
+REX-PROGRESS:   job 393 remote-fs.target                            start waiting
+REX-PROGRESS:   job 379 NetworkManager.service                      start waiting
+REX-PROGRESS:   job 392 systemd-homed-activate.service              start waiting
+REX-PROGRESS:   job 415 fedora-atomic-desktop-mandb-update.service  start running
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0008 "Rex Linux" from HD(1,GPT,6BC0EDC1-B15F-49F5-A6A6-1E25EC749AC8,0x800,0x12C000)/\EFI\fedora\shimx64.efi
+BdsDxe: starting Boot0008 "Rex Linux" from HD(1,GPT,6BC0EDC1-B15F-49F5-A6A6-1E25EC749AC8,0x800,0x12C000)/\EFI\fedora\shimx64.efi
+[0m[30m[40m[2J[01;01H[0m[37m[40m[02;42HGRUB version 2.12
+
+[04;02H┌────────────────────────────────────────────────────────────────────────────────────────────────┐[05;02H││[06;02H││[07;02H││[08;02H││[09;02H││[10;02H││[11;02H││[12;02H││[13;02H││[14;02H││[15;02H││[16;02H││[17;02H││[18;02H││[19;02H││[20;02H││[21;02H││[22;02H││[23;02H││[24;02H└────────────────────────────────────────────────────────────────────────────────────────────────┘[25;02H[26;02H     Use the ▲ and ▼ keys to select which entry is highlighted.                              
+      Press enter to boot the selected OS, `e' to edit the commands before booting or `c' for 
+      a command-line. ESC to return previous menu.                                             [0m[30m[47m[05;03H*Rex Linux 45 (ostree:0)                                                                        [0m[37m[40m[06;03H Rex Linux 45 (ostree:1)                                                                        [07;03H UEFI Firmware Settings                                                                         [08;03H                                                                                                [09;03H                                                                                                [10;03H                                                                                                [11;03H                                                                                                [12;03H                                                                                                [13;03H                                                                                                [14;03H                                                                                                [15;03H                                                                                                [16;03H                                                                                                [17;03H                                                                                                [18;03H                                                                                                [19;03H                                                                                                [20;03H                                                                                                [21;03H                                                                                                [22;03H                                                                                                [23;03H                                                                                                 [29;01H   The highlighted entry will be executed automatically in 1s.                                     [29;01H   The highlighted entry will be executed automatically in 0s.                                     [0m[30m[40m[2J[01;01H[0m[37m[40m[0m[30m[40m[2J[01;01H[0m[37m[40m  Booting `Rex Linux 45 (ostree:0)'
+
+REX-TEST: begin
+REX-PROGRESS: minute 1 dm=inactive state=starting
+REX-PROGRESS:   job 390 remote-fs-pre.target                        start waiting
+REX-PROGRESS:   job 412 remote-integritysetup.target                start waiting
+REX-PROGRESS:   job 408 rex-flatpak-setup.service                   start waiting
+REX-PROGRESS:   job 429 accounts-daemon.service                     start running
+REX-PROGRESS:   job 375 systemd-user-sessions.service               start waiting
+REX-PROGRESS:   job 417 greenboot-healthcheck.service               start waiting
+REX-PROGRESS:   job 432 upower.service                              start running
+REX-PROGRESS:   job 419 boot-complete.target                        start waiting
+REX-TEST: desktop-up
+REX-TEST: os Rex Linux 45 | KDE Plasma with NVIDIA | 45.20270102 (KDE Plasma with NVIDIA)
+REX-TEST: kernel 7.3.9-ogc1.1.fc45.x86_64
+REX-TEST: booted 10.0.2.2:5000/rex-linux-nvidia:latest
+REX-TEST: state degraded
+REX-TEST: failed nvidia-cdi-refresh.path nvidia-cdi-refresh.service 
+REX-TEST: dm active /usr/lib/systemd/system/plasmalogin.service
+REX-TEST: desktop plasmashell running
+REX-TEST: rex 45.20270102
+REX-TEST: apps tarn-0.3.0+52-1.x86_64 azalea-0.5.0+20-1.x86_64 cairn-0.1.0+44-1.x86_64 
+REX-TEST: swappiness 180 qdisc fq tcp bbr nmi 0
+REX-TEST: lookandfeel com.rexsystems.ember.desktop
+REX-TEST: flatpaks com.github.Matoking.protontricks com.github.tchx84.Flatseal com.vysp3r.ProtonPlus io.github.flattool.Warehouse org.gnome.Firmware org.kde.ark org.kde.gwenview org.kde.haruna org.kde.kcalc org.kde.okular org.mozilla.firefox 
+REX-TEST: err Jan 02 14:28:52 rex systemd-udevd[429]: /usr/lib/udev/rules.d/50-udev-default.rules:90 Failed to resolve group 'lp', ignoring: Unknown group
+REX-TEST: err Jan 02 14:28:52 rex systemd-udevd[429]: /usr/lib/udev/rules.d/50-udev-default.rules:91 Failed to resolve group 'lp', ignoring: Unknown group
+REX-TEST: err Jan 02 14:28:52 rex systemd-udevd[429]: /usr/lib/udev/rules.d/50-udev-default.rules:93 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:28:52 rex systemd-udevd[429]: /usr/lib/udev/rules.d/50-udev-default.rules:101 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:28:52 rex systemd-udevd[429]: /usr/lib/udev/rules.d/50-udev-default.rules:102 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:28:52 rex systemd-udevd[429]: /usr/lib/udev/rules.d/50-udev-default.rules:103 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:28:52 rex systemd-udevd[429]: /usr/lib/udev/rules.d/50-udev-default.rules:104 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:28:52 rex systemd-udevd[429]: /usr/lib/udev/rules.d/50-udev-default.rules:105 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:28:52 rex systemd-udevd[429]: /usr/lib/udev/rules.d/50-udev-default.rules:106 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:28:52 rex systemd-udevd[429]: /usr/lib/udev/rules.d/50-udev-default.rules:107 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:28:52 rex systemd-udevd[429]: /usr/lib/udev/rules.d/50-udev-default.rules:116 Failed to resolve group 'kvm', ignoring: Unknown group
+REX-TEST: err Jan 02 14:28:52 rex systemd-udevd[429]: /usr/lib/udev/rules.d/50-udev-default.rules:121 Failed to resolve group 'kvm', ignoring: Unknown group
+REX-TEST: err Jan 02 14:28:52 rex systemd-udevd[429]: /usr/lib/udev/rules.d/50-udev-default.rules:123 Failed to resolve group 'kvm', ignoring: Unknown group
+REX-TEST: err Jan 02 14:28:52 rex systemd-udevd[429]: /usr/lib/udev/rules.d/50-udev-default.rules:125 Failed to resolve group 'kvm', ignoring: Unknown group
+REX-TEST: err Jan 02 14:28:52 rex systemd-udevd[429]: /usr/lib/udev/rules.d/60-block.rules:16 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:29:02 rex systemd-tmpfiles[1773]: "/home" already exists and is not a directory.
+REX-TEST: err Jan 02 14:29:02 rex systemd-tmpfiles[1773]: "/srv" already exists and is not a directory.
+REX-TEST: err Jan 02 14:29:02 rex systemd-tmpfiles[1773]: "/root" already exists and is not a directory.
+REX-TEST: err Jan 02 14:29:02 rex systemd-tmpfiles[1773]: fchmod() of / failed: Read-only file system
+REX-TEST: err Jan 02 14:29:04 rex systemd[1]: Failed to start nvidia-cdi-refresh.service - Refresh NVIDIA CDI specification file.
+REX-TEST: err Jan 02 14:29:05 rex systemd[1]: Failed to start nvidia-cdi-refresh.service - Refresh NVIDIA CDI specification file.
+REX-TEST: err Jan 02 14:29:06 rex systemd[1]: Failed to start nvidia-cdi-refresh.service - Refresh NVIDIA CDI specification file.
+REX-TEST: err Jan 02 14:29:07 rex systemd[1]: Failed to start nvidia-cdi-refresh.service - Refresh NVIDIA CDI specification file.
+REX-TEST: err Jan 02 14:29:08 rex systemd[1]: Failed to start nvidia-cdi-refresh.service - Refresh NVIDIA CDI specification file.
+REX-TEST: err Jan 02 14:29:09 rex systemd[1]: Failed to start nvidia-cdi-refresh.service - Refresh NVIDIA CDI specification file.
+REX-TEST: end
