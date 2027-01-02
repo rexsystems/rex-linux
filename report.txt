@@ -1,0 +1,59 @@
+REX-TEST: begin
+REX-PROGRESS: minute 1 dm=inactive state=starting
+REX-PROGRESS:   job 347 nfs-client.target                          start waiting
+REX-PROGRESS:   job 342 fedora-atomic-desktop-mandb-update.service start running
+REX-PROGRESS:   job 327 network-online.target                      start waiting
+REX-PROGRESS:   job 414 rex-flatpak-setup.service                  start waiting
+REX-PROGRESS:   job 348 remote-fs-pre.target                       start waiting
+REX-PROGRESS:   job 383 remote-veritysetup.target                  start waiting
+REX-PROGRESS:   job 343 systemd-user-sessions.service              start waiting
+REX-PROGRESS:   job 365 tuned.service                              start waiting
+REX-TEST: begin
+REX-PROGRESS: minute 1 dm=inactive state=starting
+REX-PROGRESS:   job 284 network-online.target                      start waiting
+REX-PROGRESS:   job 429 upower.service                             start running
+REX-PROGRESS:   job 407 remote-veritysetup.target                  start waiting
+REX-PROGRESS:   job 398 tuned.service                              start waiting
+REX-PROGRESS:   job 338 remote-fs.target                           start waiting
+REX-PROGRESS:   job 370 bazzite-iwd-migration.service              start running
+REX-PROGRESS:   job 335 systemd-homed-activate.service             start waiting
+REX-PROGRESS:   job 208 systemd-pcrphase.service                   start waiting
+REX-TEST: desktop-up
+REX-TEST: os Rex Linux 45 | KDE Plasma | 45.20270102 (KDE Plasma)
+REX-TEST: kernel 7.3.9-ogc1.1.fc45.x86_64
+REX-TEST: booted 10.0.2.2:5000/rex-linux:latest
+REX-TEST: state running
+REX-TEST: failed 
+REX-TEST: dm active /usr/lib/systemd/system/plasmalogin.service
+REX-TEST: desktop plasmashell running
+REX-TEST: rex 45.20270102
+REX-TEST: apps tarn-0.3.0+52-1.x86_64 azalea-0.5.0+20-1.x86_64 cairn-0.1.0+44-1.x86_64 
+REX-TEST: swappiness 180 qdisc fq tcp bbr nmi 0
+REX-TEST: lookandfeel com.rexsystems.ember.desktop
+REX-TEST: flatpaks com.github.Matoking.protontricks com.github.tchx84.Flatseal com.vysp3r.ProtonPlus io.github.flattool.Warehouse org.gnome.Firmware org.kde.ark org.kde.gwenview org.kde.haruna org.kde.kcalc org.kde.okular org.mozilla.firefox 
+REX-TEST: err Jan 02 14:24:40 rex systemd-udevd[389]: /usr/lib/udev/rules.d/50-udev-default.rules:84 Failed to resolve group 'video', ignoring: Unknown group
+REX-TEST: err Jan 02 14:24:40 rex systemd-udevd[389]: /usr/lib/udev/rules.d/50-udev-default.rules:86 Failed to resolve group 'lp', ignoring: Unknown group
+REX-TEST: err Jan 02 14:24:40 rex systemd-udevd[389]: /usr/lib/udev/rules.d/50-udev-default.rules:87 Failed to resolve group 'lp', ignoring: Unknown group
+REX-TEST: err Jan 02 14:24:40 rex systemd-udevd[389]: /usr/lib/udev/rules.d/50-udev-default.rules:88 Failed to resolve group 'lp', ignoring: Unknown group
+REX-TEST: err Jan 02 14:24:40 rex systemd-udevd[389]: /usr/lib/udev/rules.d/50-udev-default.rules:89 Failed to resolve group 'lp', ignoring: Unknown group
+REX-TEST: err Jan 02 14:24:40 rex systemd-udevd[389]: /usr/lib/udev/rules.d/50-udev-default.rules:90 Failed to resolve group 'lp', ignoring: Unknown group
+REX-TEST: err Jan 02 14:24:40 rex systemd-udevd[389]: /usr/lib/udev/rules.d/50-udev-default.rules:91 Failed to resolve group 'lp', ignoring: Unknown group
+REX-TEST: err Jan 02 14:24:40 rex systemd-udevd[389]: /usr/lib/udev/rules.d/50-udev-default.rules:93 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:24:40 rex systemd-udevd[389]: /usr/lib/udev/rules.d/50-udev-default.rules:101 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:24:40 rex systemd-udevd[389]: /usr/lib/udev/rules.d/50-udev-default.rules:102 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:24:40 rex systemd-udevd[389]: /usr/lib/udev/rules.d/50-udev-default.rules:103 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:24:40 rex systemd-udevd[389]: /usr/lib/udev/rules.d/50-udev-default.rules:104 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:24:40 rex systemd-udevd[389]: /usr/lib/udev/rules.d/50-udev-default.rules:105 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:24:40 rex systemd-udevd[389]: /usr/lib/udev/rules.d/50-udev-default.rules:106 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:24:40 rex systemd-udevd[389]: /usr/lib/udev/rules.d/50-udev-default.rules:107 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:24:40 rex systemd-udevd[389]: /usr/lib/udev/rules.d/50-udev-default.rules:116 Failed to resolve group 'kvm', ignoring: Unknown group
+REX-TEST: err Jan 02 14:24:40 rex systemd-udevd[389]: /usr/lib/udev/rules.d/50-udev-default.rules:121 Failed to resolve group 'kvm', ignoring: Unknown group
+REX-TEST: err Jan 02 14:24:40 rex systemd-udevd[389]: /usr/lib/udev/rules.d/50-udev-default.rules:123 Failed to resolve group 'kvm', ignoring: Unknown group
+REX-TEST: err Jan 02 14:24:40 rex systemd-udevd[389]: /usr/lib/udev/rules.d/50-udev-default.rules:125 Failed to resolve group 'kvm', ignoring: Unknown group
+REX-TEST: err Jan 02 14:24:40 rex systemd-udevd[389]: /usr/lib/udev/rules.d/60-block.rules:16 Failed to resolve group 'disk', ignoring: Unknown group
+REX-TEST: err Jan 02 14:24:50 rex systemd-tmpfiles[1733]: "/home" already exists and is not a directory.
+REX-TEST: err Jan 02 14:24:50 rex systemd-tmpfiles[1733]: "/srv" already exists and is not a directory.
+REX-TEST: err Jan 02 14:24:50 rex systemd-tmpfiles[1733]: "/root" already exists and is not a directory.
+REX-TEST: err Jan 02 14:24:50 rex systemd-tmpfiles[1733]: fchmod() of / failed: Read-only file system
+REX-TEST: err Jan 02 14:24:51 rex systemd[1]: Failed to subscribe to NameOwnerChanged signal for 'fi.w1.wpa_supplicant1': Device or resource busy
+REX-TEST: end
